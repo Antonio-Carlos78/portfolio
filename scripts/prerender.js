@@ -2,7 +2,7 @@
 import { readFile, writeFile, mkdir, rm } from 'node:fs/promises'
 import * as app from '../dist-ssr/entry-server.js'
 
-const { site, projects, render, parsePath, pathFor, meta, homePath, projectPath, notFoundPath, faviconSvg } = app
+const { site, projects, render, parsePath, pathFor, meta, homePath, projectPath, notFoundPath, faviconSvg, withBase } = app
 const template = await readFile('dist/index.html', 'utf8')
 const escape = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 
@@ -42,7 +42,7 @@ function page(url) {
   return template
     .replace('<html lang="pt-BR">', `<html lang="${route.lang === 'pt' ? 'pt-BR' : 'en'}">`)
     .replace('<!--head-->', () => tags.join('\n    '))
-    .replace('<!--app-->', () => render(url))
+    .replace('<!--app-->', () => render(withBase(url)))
 }
 
 async function save(file, content) {

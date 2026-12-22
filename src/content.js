@@ -1,10 +1,10 @@
 // Dados extraídos do perfil público: https://github.com/Antonio-Carlos78,
 // do site oficial https://voxly.com.br/ e do código local do Voxly.
-// Campos ainda sem informação (LinkedIn, domínio final, foto, CV e capturas)
+// Campos ainda sem informação (LinkedIn, foto, CV e capturas)
 // permanecem vazios para você preencher quando tiver.
 
 export const site = {
-  url: 'https://seudominio.com', // endereço final do site, sem barra no fim
+  url: 'https://antonio-carlos78.github.io/portfolio', // endereço público do site, sem barra no fim
   name: 'Antonio Carlos',
   initials: 'AC', // duas letras do monograma (A a Z)
   role: 'Desenvolvedor Full Stack · PHP & Laravel',
@@ -27,7 +27,7 @@ export const projects = [
     year: '2026',
     icon: 'voice',
     stack: 'React 19, TypeScript, Laravel 13, PHP 8.3, LiveKit, Socket.IO, Electron',
-    image: '/projetos/voxly.webp',
+    image: 'projetos/voxly.webp',
     demo: 'https://voxly.com.br',
     code: 'https://github.com/MalloneSantos/voxly',
     pt: {
@@ -56,7 +56,7 @@ export const projects = [
     year: '',
     icon: 'calendar',
     stack: 'Laravel 13, PHP 8.3, MySQL, Blade',
-    image: '', // ex.: '/projetos/terapia.webp' (pasta public/projetos, proporção 16:10)
+    image: '', // ex.: 'projetos/terapia.webp' (pasta public/projetos, proporção 16:10)
     demo: '',
     code: '',
     pt: {

@@ -2,6 +2,11 @@ import { site, projects, text } from './content.js'
 
 const segment = { pt: 'projetos', en: 'work' }
 
+// Caminho público do GitHub Pages (/portfolio/); em outro host, ajuste `base` no vite.config.js.
+export const base = import.meta.env.BASE_URL
+export const asset = (path) => base + path.replace(/^\//, '')
+export const withBase = (path) => base.replace(/\/$/, '') + path
+
 export const homePath = (lang) => `/${lang}/`
 export const projectPath = (lang, slug) => `/${lang}/${segment[lang]}/${slug}/`
 export const notFoundPath = (lang) => `/${lang}/404/`

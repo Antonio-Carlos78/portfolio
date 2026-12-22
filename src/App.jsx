@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router'
 import { site, projects, text } from './content.js'
-import { parsePath, pathFor, homePath, projectPath, meta } from './routes.js'
+import { base, asset, parsePath, pathFor, homePath, projectPath, meta } from './routes.js'
 import { letterPaths } from './monogram.js'
 import { projectIcon } from './icons.js'
 
@@ -61,13 +61,13 @@ function Nav({ route }) {
 
 function Photo({ t }) {
   if (!site.hasPhoto) return <div className="slot slot-photo">{t.photo}</div>
-  const set = (ext) => [480, 800, 1200].map((w) => `/foto/retrato-${w}.${ext} ${w}w`).join(', ')
+  const set = (ext) => [480, 800, 1200].map((w) => `${asset(`foto/retrato-${w}.${ext}`)} ${w}w`).join(', ')
   const sizes = '(max-width: 800px) 100vw, 40vw'
   return (
     <picture>
       <source type="image/avif" srcSet={set('avif')} sizes={sizes} />
       <source type="image/webp" srcSet={set('webp')} sizes={sizes} />
-      <img className="photo" src="/foto/retrato-800.jpg" width="800" height="1000" alt={`${t.photoAlt} ${site.name}`} fetchPriority="high" />
+      <img className="photo" src={asset('foto/retrato-800.jpg')} width="800" height="1000" alt={`${t.photoAlt} ${site.name}`} fetchPriority="high" />
     </picture>
   )
 }
@@ -77,7 +77,7 @@ function Shot({ project, lang, className = '' }) {
   const icon = projectIcon(project.icon)
   return (
     <figure className={`shot-wrap ${className}`}>
-      <img className="shot" src={project.image} width="1600" height="1000" loading="lazy" alt={`${text[lang].shot}: ${project[lang].name}`} />
+      <img className="shot" src={asset(project.image)} width="1600" height="1000" loading="lazy" alt={`${text[lang].shot}: ${project[lang].name}`} />
       <span className="shot-veil" aria-hidden="true">
         <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="square">
           {icon.paths.map((d) => <path key={d} d={d} />)}
@@ -137,7 +137,7 @@ function Home({ lang }) {
           <h2 id="h-about">{t.about}</h2>
           {site.location && <p className="label">{site.location}</p>}
           <p className="muted">{t.bio}</p>
-          {site.cv[lang] && <a className="accent" href={site.cv[lang]} download>{t.cv} →</a>}
+          {site.cv[lang] && <a className="accent" href={asset(site.cv[lang])} download>{t.cv} →</a>}
         </div>
         <dl className="stack">
           {[['Front-end', site.stack.front], ['Back-end', site.stack.back], [t.infra, site.stack.infra]].map(([k, v]) => (
