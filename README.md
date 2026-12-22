@@ -1,0 +1,44 @@
+# Portfólio — Arquitetura em carmim
+
+React + JavaScript (Vite), bilíngue PT/EN, tema escuro.
+
+## Rodar
+
+Precisa do Node.js 22 ou mais recente.
+
+```bash
+npm install
+npm run dev       # desenvolvimento
+npm run build     # gera o site em dist/
+npm run preview   # confere o resultado do build
+```
+
+## Colocar seus dados
+
+1. **Textos, nome, iniciais, contatos e projetos:** `src/content.js`.
+2. **Foto:** `npm run foto -- minha-foto.jpg` e depois `hasPhoto: true`. O comando corta em 4:5 e gera AVIF, WebP e JPG.
+3. **Capturas dos projetos:** coloque em `public/projetos/` e informe o caminho em `image`.
+4. **Currículo:** coloque os PDFs em `public/` e informe em `cv`.
+
+O build avisa enquanto houver dados provisórios.
+
+## Publicar
+
+Envie a pasta `dist/` para uma hospedagem estática (Netlify, Vercel, Cloudflare Pages).
+Comando de build: `npm run build`. Pasta de saída: `dist`. Ajuste `site.url` antes, pois o SEO usa esse endereço.
+
+## Estrutura
+
+| Arquivo | Função |
+| --- | --- |
+| `src/App.jsx` | Componentes e páginas |
+| `src/routes.js` | Endereços PT/EN e títulos |
+| `src/monogram.js` | Monograma gerado pelas iniciais |
+| `src/styles.css` | Cores, tipografia e layout |
+| `scripts/prerender.js` | HTML por página, SEO, sitemap |
+
+## Antes de publicar
+
+- Testar no seu celular e só com o teclado.
+- Rodar o Lighthouse no endereço final.
+- Testar o monograma na aba do navegador.
