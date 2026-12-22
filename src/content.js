@@ -25,6 +25,7 @@ export const projects = [
   {
     slug: 'voxly',
     year: '2026',
+    icon: 'voice',
     stack: 'React 19, TypeScript, Laravel 13, PHP 8.3, LiveKit, Socket.IO, Electron',
     image: '/projetos/voxly.webp',
     demo: 'https://voxly.com.br',
@@ -53,6 +54,7 @@ export const projects = [
   {
     slug: 'sistema-de-terapia-e-agendamento',
     year: '',
+    icon: 'calendar',
     stack: 'Laravel 13, PHP 8.3, MySQL, Blade',
     image: '', // ex.: '/projetos/terapia.webp' (pasta public/projetos, proporção 16:10)
     demo: '',
@@ -81,6 +83,7 @@ export const projects = [
   {
     slug: 'chatbot-imobiliario-n8n',
     year: '',
+    icon: 'workflow',
     stack: 'n8n, Webhooks, Integrações de API, WhatsApp',
     image: '',
     demo: '',
@@ -125,7 +128,6 @@ export const text = {
     photo: 'Sua foto · 4:5',
     photoAlt: 'Retrato de',
     shot: 'Captura do projeto',
-    reveal: 'Revelar',
     more: 'Ver estudo de caso',
     bio: 'Sou Antonio Carlos, desenvolvedor Full Stack em Campina Grande-PB. Trabalho principalmente com PHP 8.3, Laravel e Livewire, com interesse em arquitetura de sistemas (DDD, SOLID), Design Patterns, TDD e automações complexas com n8n. Valorizo documentação rigorosa e desenvolvimento iterativo, modular e baseado em evidências.',
     cv: 'Baixar currículo',
@@ -161,7 +163,6 @@ export const text = {
     photo: 'Your photo · 4:5',
     photoAlt: 'Portrait of',
     shot: 'Project screenshot',
-    reveal: 'Reveal',
     more: 'Read case study',
     bio: 'I am Antonio Carlos, a Full Stack developer based in Campina Grande, Brazil. I work mainly with PHP 8.3, Laravel and Livewire, and I focus on system architecture (DDD, SOLID), Design Patterns, TDD and complex automation with n8n. I value thorough documentation and iterative, modular, evidence-based development.',
     cv: 'Download résumé',

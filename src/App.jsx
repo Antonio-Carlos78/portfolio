@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router'
 import { site, projects, text } from './content.js'
 import { parsePath, pathFor, homePath, projectPath, meta } from './routes.js'
 import { letterPaths } from './monogram.js'
+import { projectIcon } from './icons.js'
 
 function Monogram() {
   const [a, b] = letterPaths(site.initials)
@@ -73,15 +74,15 @@ function Photo({ t }) {
 
 function Shot({ project, lang, className = '' }) {
   if (!project.image) return <div className={`slot slot-shot ${className}`}>{text[lang].shot}</div>
+  const icon = projectIcon(project.icon)
   return (
     <figure className={`shot-wrap ${className}`}>
       <img className="shot" src={project.image} width="1600" height="1000" loading="lazy" alt={`${text[lang].shot}: ${project[lang].name}`} />
       <span className="shot-veil" aria-hidden="true">
-        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="square">
-          <path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12Z" />
-          <circle cx="12" cy="12" r="2.5" />
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="square">
+          {icon.paths.map((d) => <path key={d} d={d} />)}
+          {icon.circles.map(([cx, cy, r]) => <circle key={`${cx}-${cy}-${r}`} cx={cx} cy={cy} r={r} />)}
         </svg>
-        <span className="label">{text[lang].reveal}</span>
       </span>
     </figure>
   )
