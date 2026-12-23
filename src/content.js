@@ -56,7 +56,7 @@ export const projects = [
     year: '2026',
     icon: 'robot',
     stack: 'Rust, Win32, tiny-skia, font8x8, Raw Input',
-    image: '', // adicione a captura em public/projetos/ e informe o caminho aqui
+    image: 'projetos/robot-mascot-desktop.webp',
     demo: '',
     code: 'https://github.com/Antonio-Carlos78/robot-mascot-react',
     pt: {

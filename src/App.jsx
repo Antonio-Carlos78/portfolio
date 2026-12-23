@@ -91,9 +91,9 @@ function Shot({ project, lang, className = '' }) {
 function Home({ lang }) {
   const t = text[lang]
   const contacts = [
-    site.email && { href: `mailto:${site.email}`, label: t.emailLabel, value: site.email, primary: true },
-    site.github && { href: site.github, label: 'GitHub', value: 'Antonio-Carlos78', external: true },
-    site.linkedin && { href: site.linkedin, label: 'LinkedIn', value: 'LinkedIn', external: true },
+    site.email && { href: `mailto:${site.email}`, label: site.email, primary: true },
+    site.github && { href: site.github, label: 'GitHub', external: true },
+    site.linkedin && { href: site.linkedin, label: 'LinkedIn', external: true },
   ].filter(Boolean)
   return (
     <>
@@ -147,24 +147,25 @@ function Home({ lang }) {
       </section>
 
       <footer id="contato" className="contact">
-        <p className="label accent">{t.contact}</p>
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2l10 10-10 10L2 12z" fill="none" stroke="var(--accent)" />
+          <path d="M12 8l4 4-4 4-4-4z" fill="var(--accent)" />
+        </svg>
         <h2>{t.talk}</h2>
-        <p className="contact-lead">{t.talkLead}</p>
-        <div className="contact-actions">
+        <ul className="contact-list">
           {contacts.map((c) => (
-            <a
-              key={c.label}
-              className={`contact-link${c.primary ? ' primary' : ''}`}
-              href={c.href}
-              target={c.external ? '_blank' : undefined}
-              rel={c.external ? 'noopener noreferrer' : undefined}
-            >
-              <span className="contact-label">{c.label}</span>
-              <span className="contact-value">{c.value}</span>
-            </a>
+            <li key={c.label}>
+              <a
+                className={c.primary ? 'contact-primary' : undefined}
+                href={c.href}
+                target={c.external ? '_blank' : undefined}
+                rel={c.external ? 'noopener noreferrer' : undefined}
+              >
+                {c.label}
+              </a>
+            </li>
           ))}
-        </div>
-        <p className="label contact-meta">{site.location}</p>
+        </ul>
       </footer>
     </>
   )
