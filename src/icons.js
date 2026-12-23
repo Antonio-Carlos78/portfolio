@@ -28,6 +28,21 @@ const icons = {
     ],
     circles: [],
   },
+  // Mascote de desktop interativo (Electron)
+  robot: {
+    paths: [
+      'M12 2v3',
+      'M10 2h4',
+      'M5 7h14v11H5Z',
+      'M2 10h3v4H2Z',
+      'M19 10h3v4h-3Z',
+      'M9 16h6',
+    ],
+    circles: [
+      [9, 12, 1],
+      [15, 12, 1],
+    ],
+  },
 }
 
 const fallback = { paths: ['M4 4h16v16H4V4Z', 'M4 4l16 16'], circles: [] }
