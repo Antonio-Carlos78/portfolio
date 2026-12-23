@@ -15,9 +15,30 @@ export const site = {
   hasPhoto: true, // o comando "npm run foto" gera as imagens; depois mude para true
   cv: { pt: '', en: '' }, // ex.: '/cv-pt.pdf' (coloque o PDF na pasta public)
   stack: {
-    front: 'React 19, TypeScript, HTML5, CSS3, Tailwind CSS, Alpine.js, Electron',
-    back: 'PHP 8.3, Laravel 13, Livewire v4',
-    infra: 'MySQL, PostgreSQL, SQLite, Docker, Git, LiveKit, Socket.IO, n8n',
+    front: [
+      { name: 'React 19', slug: 'react' },
+      { name: 'TypeScript', slug: 'typescript' },
+      { name: 'HTML5', slug: 'html5' },
+      { name: 'CSS3', slug: 'css' },
+      { name: 'Tailwind CSS', slug: 'tailwindcss' },
+      { name: 'Alpine.js', slug: 'alpinedotjs' },
+      { name: 'Electron', slug: 'electron' },
+    ],
+    back: [
+      { name: 'PHP 8.3', slug: 'php' },
+      { name: 'Laravel 13', slug: 'laravel' },
+      { name: 'Livewire v4', slug: 'livewire' },
+    ],
+    infra: [
+      { name: 'MySQL', slug: 'mysql' },
+      { name: 'PostgreSQL', slug: 'postgresql' },
+      { name: 'SQLite', slug: 'sqlite' },
+      { name: 'Docker', slug: 'docker' },
+      { name: 'Git', slug: 'git' },
+      { name: 'LiveKit', slug: 'livekit' },
+      { name: 'Socket.IO', slug: 'socketdotio' },
+      { name: 'n8n', slug: 'n8n' },
+    ],
   },
 }
 

@@ -140,8 +140,29 @@ function Home({ lang }) {
           {site.cv[lang] && <a className="accent" href={asset(site.cv[lang])} download>{t.cv} →</a>}
         </div>
         <dl className="stack">
-          {[['Front-end', site.stack.front], ['Back-end', site.stack.back], [t.infra, site.stack.infra]].map(([k, v]) => (
-            <div key={k}><dt className="label accent">{k}</dt><dd>{v}</dd></div>
+          {[['Front-end', site.stack.front], ['Back-end', site.stack.back], [t.infra, site.stack.infra]].map(([k, items]) => (
+            <div key={k}>
+              <dt className="label accent">{k}</dt>
+              <dd>
+                <ul className="stack-icons">
+                  {items.map((tech) => (
+                    <li key={tech.slug} className="stack-item" tabIndex={0}>
+                      <img
+                        className="stack-icon"
+                        src={`https://cdn.simpleicons.org/${tech.slug}/b0a3a1`}
+                        alt=""
+                        loading="lazy"
+                        width="28"
+                        height="28"
+                        aria-hidden="true"
+                      />
+                      <span className="stack-tip" role="tooltip">{tech.name}</span>
+                      <span className="sr-only">{tech.name}</span>
+                    </li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
           ))}
         </dl>
       </section>
