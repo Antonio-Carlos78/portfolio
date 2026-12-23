@@ -12,7 +12,7 @@ export const site = {
   email: 'twar77750@gmail.com', // e-mail encontrado nos commits do Voxly; confirme se é o desejado
   github: 'https://github.com/Antonio-Carlos78',
   linkedin: '',
-  hasPhoto: false, // o comando "npm run foto" gera as imagens; depois mude para true
+  hasPhoto: true, // o comando "npm run foto" gera as imagens; depois mude para true
   cv: { pt: '', en: '' }, // ex.: '/cv-pt.pdf' (coloque o PDF na pasta public)
   stack: {
     front: 'React 19, TypeScript, HTML5, CSS3, Tailwind CSS, Alpine.js, Electron',
