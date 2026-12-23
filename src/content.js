@@ -52,15 +52,15 @@ export const projects = [
     },
   },
   {
-    slug: 'sistema-de-terapia-e-agendamento',
+    slug: 'sistema-de-agendamento-para-terapia',
     year: '',
     icon: 'calendar',
     stack: 'Laravel 13, PHP 8.3, MySQL, Blade',
-    image: '', // ex.: 'projetos/terapia.webp' (pasta public/projetos, proporção 16:10)
+    image: 'projetos/sistema-de-agendamento-para-terapia.webp',
     demo: '',
     code: '',
     pt: {
-      name: 'Sistema de Terapia e Agendamento',
+      name: 'Sistema de Agendamento para Terapia',
       summary: 'Plataforma em Laravel para gestão de agendamentos terapêuticos, com foco em organizar horários e simplificar a jornada do paciente.',
       role: 'Desenvolvimento Full Stack',
       duration: '',
@@ -70,7 +70,7 @@ export const projects = [
       result: 'Gestão otimizada de horários e foco total na experiência do paciente.',
     },
     en: {
-      name: 'Therapy & Scheduling System',
+      name: 'Therapy Scheduling System',
       summary: 'Laravel platform for managing therapy appointments, focused on organizing schedules and simplifying the patient journey.',
       role: 'Full Stack Development',
       duration: '',
