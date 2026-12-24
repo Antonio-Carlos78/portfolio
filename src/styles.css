@@ -68,7 +68,23 @@ main:focus, section:focus, footer:focus { outline: none; }
 
 section, footer { scroll-margin-top: 16px; }
 .section-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; padding: 56px 32px 32px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; }
+.carousel-controls { display: flex; align-items: center; gap: 12px; white-space: nowrap; margin-left: auto; }
+.carousel-controls button { width: 44px; height: 44px; background: none; border: 1px solid var(--line); color: var(--ivory); font: 1.25rem var(--sans); cursor: pointer; }
+.carousel-controls button:enabled:hover { color: var(--accent); border-color: var(--accent); }
+.carousel-controls button:disabled { opacity: 0.4; cursor: default; }
+.project-track { display: grid; grid-auto-flow: column; grid-auto-columns: calc(100% / 3); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-block: 1px solid var(--line); }
+.project-track .card { scroll-snap-align: start; min-width: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .project-track { scroll-behavior: smooth; }
+}
+@media (max-width: 960px) {
+  .project-track { grid-auto-columns: 50%; }
+}
+@media (max-width: 640px) {
+  .project-track { grid-auto-columns: 100%; }
+  .section-head { flex-wrap: wrap; align-items: center; }
+  .carousel-controls { gap: 8px; }
+}
 .card { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 32px 24px; box-shadow: 0 0 0 1px var(--line); border-top: 1px solid transparent; transition: border-color 0.18s; }
 .card:hover, .card:focus-within { border-top-color: var(--accent); }
 .more { padding: 10px 0; margin-top: auto; }

@@ -88,6 +88,66 @@ function Shot({ project, lang, className = '' }) {
   )
 }
 
+function ProjectCarousel({ lang }) {
+  const t = text[lang]
+  const track = useRef(null)
+  const [range, setRange] = useState({ first: 1, last: Math.min(3, projects.length) })
+
+  useEffect(() => {
+    const list = track.current
+    function updateRange() {
+      const width = list.firstElementChild.getBoundingClientRect().width
+      if (!width) return
+      const count = Math.round(list.clientWidth / width)
+      const start = Math.max(0, Math.min(Math.round(list.scrollLeft / width), projects.length - count))
+      const first = start + 1
+      const last = Math.min(start + count, projects.length)
+      setRange(prev => prev.first === first && prev.last === last ? prev : { first, last })
+    }
+    const observer = new ResizeObserver(updateRange)
+    observer.observe(list.firstElementChild)
+    list.addEventListener('scroll', updateRange)
+    return () => {
+      observer.disconnect()
+      list.removeEventListener('scroll', updateRange)
+    }
+  }, [])
+
+  function move(direction) {
+    const list = track.current
+    list.scrollBy({ left: direction * list.firstElementChild.getBoundingClientRect().width })
+  }
+
+  return (
+    <section id="projetos" aria-labelledby="h-work">
+      <div className="section-head">
+        <h2 id="h-work">{t.work}</h2>
+        <div className="carousel-controls">
+          <button type="button" aria-label={t.previousProject} disabled={range.first === 1} onClick={() => move(-1)}>←</button>
+          <span className="label" aria-live="polite" aria-atomic="true">
+            {range.first}{range.first !== range.last && `–${range.last}`} / {projects.length}
+          </span>
+          <button type="button" aria-label={t.nextProject} disabled={range.last === projects.length} onClick={() => move(1)}>→</button>
+        </div>
+      </div>
+      <div className="project-track" ref={track}>
+        {projects.map((p, i) => (
+          <article className="card" key={p.slug}>
+            <span className="label accent">{String(i + 1).padStart(2, '0')}</span>
+            <Shot project={p} lang={lang} />
+            <h3>{p[lang].name}</h3>
+            <p className="muted">{p[lang].summary}</p>
+            <span className="label">{p.stack}</span>
+            <Link className="more" to={projectPath(lang, p.slug)}>
+              {t.more}<span className="sr-only">: {p[lang].name}</span> →
+            </Link>
+          </article>
+        ))}
+      </div>
+    </section>
+  )
+}
+
 function Home({ lang }) {
   const t = text[lang]
   const contacts = [
@@ -111,26 +171,7 @@ function Home({ lang }) {
         <div className="hero-photo"><Photo t={t} /></div>
       </header>
 
-      <section id="projetos" aria-labelledby="h-work">
-        <div className="section-head">
-          <h2 id="h-work">{t.work}</h2>
-          <span className="label">01 — {String(projects.length).padStart(2, '0')}</span>
-        </div>
-        <div className="grid">
-          {projects.map((p, i) => (
-            <article className="card" key={p.slug}>
-              <span className="label accent">{String(i + 1).padStart(2, '0')}</span>
-              <Shot project={p} lang={lang} />
-              <h3>{p[lang].name}</h3>
-              <p className="muted">{p[lang].summary}</p>
-              <span className="label">{p.stack}</span>
-              <Link className="more" to={projectPath(lang, p.slug)}>
-                {t.more}<span className="sr-only">: {p[lang].name}</span> →
-              </Link>
-            </article>
-          ))}
-        </div>
-      </section>
+      <ProjectCarousel lang={lang} />
 
       <section id="sobre" className="about" aria-labelledby="h-about">
         <div className="about-text">

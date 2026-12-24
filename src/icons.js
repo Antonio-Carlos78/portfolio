@@ -28,7 +28,7 @@ const icons = {
     ],
     circles: [],
   },
-  // Mascote de desktop interativo (Electron)
+  // Desktop Robot (Rust e Win32)
   robot: {
     paths: [
       'M12 2v3',

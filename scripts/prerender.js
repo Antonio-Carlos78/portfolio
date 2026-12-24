@@ -55,6 +55,12 @@ const indexable = ['pt', 'en'].flatMap((lang) => [homePath(lang), ...projects.ma
 for (const url of [...indexable, notFoundPath('pt'), notFoundPath('en')]) {
   await save(`dist${url}index.html`, page(url))
 }
+// Preserva os links compartilhados antes da mudança de nome do Desktop Robot.
+for (const lang of ['pt', 'en']) {
+  const oldPath = projectPath(lang, 'robot-mascot-desktop')
+  const target = withBase(projectPath(lang, 'desktop-robot'))
+  await save(`dist${oldPath}index.html`, `<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=${target}"><title>Desktop Robot</title><a href="${target}">Desktop Robot</a>`)
+}
 await save('dist/index.html', page('/'))
 await save('dist/404.html', page(notFoundPath('pt')))
 await save('dist/favicon.svg', faviconSvg(site.initials))
