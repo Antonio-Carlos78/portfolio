@@ -91,6 +91,7 @@ function Shot({ project, lang, className = '' }) {
 function ProjectCarousel({ lang }) {
   const t = text[lang]
   const track = useRef(null)
+  const drag = useRef(null)
   const [range, setRange] = useState({ first: 1, last: Math.min(3, projects.length) })
 
   useEffect(() => {
@@ -118,6 +119,39 @@ function ProjectCarousel({ lang }) {
     list.scrollBy({ left: direction * list.firstElementChild.getBoundingClientRect().width })
   }
 
+  function startDrag(e) {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return
+    drag.current = { id: e.pointerId, x: e.clientX, left: e.currentTarget.scrollLeft, active: false }
+    e.target.setPointerCapture(e.pointerId)
+  }
+
+  function dragProjects(e) {
+    const start = drag.current
+    if (start?.id !== e.pointerId) return
+    const list = e.currentTarget
+    const distance = start.x - e.clientX
+    if (!start.active) {
+      if (Math.abs(distance) < 6) return
+      start.active = true
+      list.setPointerCapture(e.pointerId)
+      list.classList.add('dragging')
+    }
+    list.scrollLeft = start.left + distance
+  }
+
+  function endDrag(e) {
+    const start = drag.current
+    if (start?.id !== e.pointerId) return
+    drag.current = null
+    if (!start.active) return
+    const list = e.currentTarget
+    const width = list.firstElementChild.getBoundingClientRect().width
+    const distance = list.scrollLeft - start.left
+    const steps = Math.sign(distance) * Math.floor(Math.abs(distance) / width + 0.8)
+    list.classList.remove('dragging')
+    list.scrollTo({ left: start.left + steps * width })
+  }
+
   return (
     <section id="projetos" aria-labelledby="h-work">
       <div className="section-head">
@@ -130,7 +164,15 @@ function ProjectCarousel({ lang }) {
           <button type="button" aria-label={t.nextProject} disabled={range.last === projects.length} onClick={() => move(1)}>→</button>
         </div>
       </div>
-      <div className="project-track" ref={track}>
+      <div
+        className="project-track"
+        ref={track}
+        onPointerDown={startDrag}
+        onPointerMove={dragProjects}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+        onDragStart={e => e.preventDefault()}
+      >
         {projects.map((p, i) => (
           <article className="card" key={p.slug}>
             <span className="label accent">{String(i + 1).padStart(2, '0')}</span>
@@ -254,7 +296,7 @@ function Project({ lang, project }) {
           <dd>
             {project.demo || project.code ? (
               <>
-                {project.demo && <a href={project.demo}>Demo</a>}
+                {project.demo && <a href={project.demo}>{p.demoLabel || 'Demo'}</a>}
                 {project.demo && project.code && ' · '}
                 {project.code && <a href={project.code}>{t.code}</a>}
               </>

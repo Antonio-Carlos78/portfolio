@@ -49,10 +49,11 @@ export const projects = [
     icon: 'voice',
     stack: 'React 19, TypeScript, Laravel 13, PHP 8.3, LiveKit, Socket.IO, Electron',
     image: 'projetos/voxly.webp',
-    demo: 'https://voxly.com.br',
+    demo: 'https://voxly.com.br/',
     code: 'https://github.com/MalloneSantos/voxly',
     pt: {
       name: 'Voxly (VOX)',
+      demoLabel: 'Acessar Voxly',
       summary: 'Plataforma de comunicação em tempo real estilo Discord, com chat, canais de voz e vídeo e compartilhamento de tela em web, desktop e mobile.',
       role: 'Desenvolvimento colaborativo · Front-end e call',
       duration: '',
@@ -63,6 +64,7 @@ export const projects = [
     },
     en: {
       name: 'Voxly (VOX)',
+      demoLabel: 'Visit Voxly',
       summary: 'Real-time communication platform in the style of Discord, with chat, voice and video channels and screen sharing across web, desktop and mobile.',
       role: 'Collaborative Development · Front-end & calling',
       duration: '',

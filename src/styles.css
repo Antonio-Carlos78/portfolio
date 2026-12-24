@@ -72,7 +72,8 @@ section, footer { scroll-margin-top: 16px; }
 .carousel-controls button { width: 44px; height: 44px; background: none; border: 1px solid var(--line); color: var(--ivory); font: 1.25rem var(--sans); cursor: pointer; }
 .carousel-controls button:enabled:hover { color: var(--accent); border-color: var(--accent); }
 .carousel-controls button:disabled { opacity: 0.4; cursor: default; }
-.project-track { display: grid; grid-auto-flow: column; grid-auto-columns: calc(100% / 3); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-block: 1px solid var(--line); }
+.project-track { display: grid; grid-auto-flow: column; grid-auto-columns: calc(100% / 3); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-block: 1px solid var(--line); cursor: grab; user-select: none; }
+.project-track.dragging { scroll-snap-type: none; scroll-behavior: auto; cursor: grabbing; }
 .project-track .card { scroll-snap-align: start; min-width: 0; }
 @media (prefers-reduced-motion: no-preference) {
   .project-track { scroll-behavior: smooth; }
