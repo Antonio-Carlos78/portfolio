@@ -34,5 +34,5 @@ export function meta(route) {
     return { title: `${project[lang].name} — ${site.name}`, description: project[lang].summary }
   }
   if (page === 'notFound') return { title: `${t.notFound} — ${site.name}`, description: t.notFound }
-  return { title: `${site.name} — ${site.role}`, description: t.description(site.name) }
+  return { title: `${site.name} — ${site.role[lang]}`, description: t.description(site.name) }
 }

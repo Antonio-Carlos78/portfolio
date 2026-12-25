@@ -201,7 +201,7 @@ function Home({ lang }) {
     <>
       <header className="hero">
         <div className="hero-text rise">
-          <p className="label accent">{site.role}</p>
+          <p className="label accent">{site.role[lang]}</p>
           <h1>{t.h1}</h1>
           <span className="rule" />
           <p className="lead">{t.lead}</p>

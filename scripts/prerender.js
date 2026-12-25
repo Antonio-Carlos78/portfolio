@@ -33,7 +33,7 @@ function page(url) {
       '@context': 'https://schema.org',
       '@type': 'Person',
       name: site.name,
-      jobTitle: site.role,
+      jobTitle: site.role[route.lang],
       url: site.url,
       sameAs: [site.github, site.linkedin].filter(Boolean),
     }
