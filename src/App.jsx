@@ -195,6 +195,7 @@ function Home({ lang }) {
   const contacts = [
     site.email && { href: `mailto:${site.email}`, label: t.emailLabel, primary: true },
     site.github && { href: site.github, label: 'GitHub', external: true },
+    site.instagram && { href: site.instagram, label: 'Instagram', external: true },
     site.linkedin && { href: site.linkedin, label: 'LinkedIn', external: true },
   ].filter(Boolean)
   return (

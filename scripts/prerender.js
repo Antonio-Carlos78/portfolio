@@ -35,7 +35,7 @@ function page(url) {
       name: site.name,
       jobTitle: site.role[route.lang],
       url: site.url,
-      sameAs: [site.github, site.linkedin].filter(Boolean),
+      sameAs: [site.github, site.instagram, site.linkedin].filter(Boolean),
     }
     tags.push(`<script type="application/ld+json">${JSON.stringify(person).replace(/</g, '\\u003c')}</script>`)
   }

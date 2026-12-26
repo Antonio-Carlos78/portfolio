@@ -9,8 +9,9 @@ export const site = {
   initials: 'AC', // duas letras do monograma (A a Z)
   role: { pt: 'Desenvolvedor Full Stack', en: 'Full-Stack Developer' },
   location: 'Campina Grande, PB — Brasil',
-  email: 'twar77750@gmail.com', // e-mail encontrado nos commits do Voxly; confirme se é o desejado
+  email: 'antonioclrdev738@gmail.com',
   github: 'https://github.com/Antonio-Carlos78',
+  instagram: 'https://www.instagram.com/t0ny.s7/',
   linkedin: '',
   hasPhoto: true, // o comando "npm run foto" gera as imagens; depois mude para true
   cv: { pt: '', en: '' }, // ex.: '/cv-pt.pdf' (coloque o PDF na pasta public)
