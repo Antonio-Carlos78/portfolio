@@ -14,6 +14,7 @@ export const site = {
   instagram: 'https://www.instagram.com/t0ny.s7/',
   linkedin: '',
   hasPhoto: true, // o comando "npm run foto" gera as imagens; depois mude para true
+  portrait: 'editorial',
   cv: { pt: '', en: '' }, // ex.: '/cv-pt.pdf' (coloque o PDF na pasta public)
   stack: {
     front: [

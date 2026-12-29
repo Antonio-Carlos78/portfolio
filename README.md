@@ -15,8 +15,8 @@ npm run preview   # confere o resultado do build
 
 ## Colocar seus dados
 
-1. **Textos, nome, iniciais, contatos e projetos:** `src/content.js`.
-2. **Foto:** `npm run foto -- minha-foto.jpg` e depois `hasPhoto: true`. O comando corta em 4:5 e gera AVIF, WebP e JPG.
+1. **Textos, nome, contatos e projetos:** `src/content.js`. O símbolo AC fica em `src/monogram.js`.
+2. **Foto:** a capa usa os recortes transparentes `editorial-*.webp`. Para usar outra foto, rode `npm run foto -- minha-foto.jpg` e defina `portrait: 'retrato'` e `hasPhoto: true`. O comando corta em 4:5 e gera AVIF, WebP e JPG.
 3. **Capturas dos projetos:** coloque em `public/projetos/` e informe o caminho em `image`.
 4. **Currículo:** coloque os PDFs em `public/` e informe em `cv`.
 
