@@ -33,7 +33,7 @@ a:hover, .accent { color: var(--accent); }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 5px; }
 main:focus, section:focus, footer:focus { outline: none; }
 .frame { position: relative; isolation: isolate; overflow: clip; }
-.container, .nav { width: min(78.5%, 1360px); margin-inline: auto; }
+.container, .nav { width: min(94%, 1640px); margin-inline: auto; }
 .label { color: var(--gold); text-transform: uppercase; font: .8rem/1.5 var(--mono); letter-spacing: .11em; }
 .skip { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
 .skip:focus { z-index: 10; background: var(--bg); padding: 12px; width: auto; height: auto; clip-path: none; }
@@ -52,12 +52,31 @@ main:focus, section:focus, footer:focus { outline: none; }
 .lang [aria-current] { color: var(--gold); }
 .menu-button { display: none; }
 .monogram { color: #fff; overflow: visible; }
-.nav:has(.opening)::before { content: ''; position: fixed; inset: 0; z-index: 1; background: linear-gradient(150deg,#540018,var(--bg)); pointer-events: none; animation: curtain 1.2s both; }
-.opening { position: relative; z-index: 2; pointer-events: none; animation: arrive 1.2s var(--ease) both; }
-.opening path { stroke: currentColor; stroke-width: .6; stroke-dasharray: 100; animation: trace .65s ease-out both; }
-@keyframes trace { from { stroke-dashoffset: 100; fill-opacity: 0; } 55% { fill-opacity: 0; } to { stroke-dashoffset: 0; fill-opacity: 1; } }
-@keyframes curtain { 0%,42% { opacity: 1; } 85%,100% { opacity: 0; } }
-@keyframes arrive { 0%,46% { transform: translate(var(--x),var(--y)) scale(2.7); } to { transform: none; } }
+.nav:has(.opening)::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, #730022, var(--bg) 68%);
+  animation: curtain 1.35s both;
+}
+.opening { position: relative; z-index: 2; pointer-events: none; animation: arrive 1.35s var(--ease) both; }
+.opening path { stroke: var(--gold); stroke-width: .55; stroke-dasharray: 100; animation: trace .8s ease-out both; }
+@keyframes trace {
+  from { stroke-dashoffset: 100; fill-opacity: 0; }
+  55% { stroke-dashoffset: 0; fill-opacity: 0; }
+  to { stroke-dashoffset: 0; fill-opacity: 1; stroke-opacity: 0; }
+}
+@keyframes curtain {
+  from { background-size: 100% 100%; background-position: center; opacity: 1; }
+  45% { background-size: 200% 200%; background-position: center; opacity: 1; }
+  85%,100% { background-size: 200% 200%; background-position: center; opacity: 0; }
+}
+@keyframes arrive {
+  0%,48% { transform: translate(var(--x),var(--y)) scale(3); color: var(--ivory); }
+  to { transform: none; }
+}
 .project-gallery, .about, #contato { min-height: 100vh; min-height: 100svh; }
 .about, #contato { display: grid; align-items: center; }
 .about-content { display: grid; grid-template-columns: 1fr 1fr; gap: 8%; padding-block: clamp(72px,9vw,150px); border-top: 1px solid var(--line); }
@@ -80,7 +99,7 @@ main:focus, section:focus, footer:focus { outline: none; }
 .contact-links a:last-child { margin-left: auto; }
 @media (max-width: 960px) { .location { display: none; } }
 @media (max-width: 760px) {
-  .container, .nav { width: 90%; }
+  .container, .nav { width: calc(100% - 32px); }
   .menu-button { display: block; border: none; font: inherit; color: inherit; background: transparent; margin-left: auto; cursor: pointer; }
   .menu { display: none; position: absolute; inset: 100% 0 auto; background: #280812; padding: 12px 20px; box-shadow: 0 14px 30px #10030a55; }
   .menu.open { display: grid; gap: 4px; }

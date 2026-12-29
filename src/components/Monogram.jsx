@@ -13,7 +13,7 @@ export function Monogram({ intro = true }) {
       if (sessionStorage.getItem('ac-intro') && !svg.classList.contains('opening')) return
       sessionStorage.setItem('ac-intro', '1')
     } catch { return }
-    const rect = svg.getBoundingClientRect()
+    const rect = svg.parentElement.getBoundingClientRect()
     svg.style.setProperty('--x', `${innerWidth / 2 - rect.left - rect.width / 2}px`)
     svg.style.setProperty('--y', `${innerHeight / 2 - rect.top - rect.height / 2}px`)
     svg.classList.add('opening')

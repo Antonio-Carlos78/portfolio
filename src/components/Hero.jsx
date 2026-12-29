@@ -1,6 +1,5 @@
-﻿import { Link } from 'react-router'
-import { site, text } from '../content.js'
-import { asset, homePath } from '../routes.js'
+﻿import { site, text } from '../content.js'
+import { asset } from '../routes.js'
 
 export function Hero({ lang }) {
   const t = text[lang]
@@ -22,9 +21,6 @@ export function Hero({ lang }) {
           <p>{site.role[lang]}</p>
           <span>{t.tagline}</span>
         </div>
-        <Link className="hero-cta" to={`${homePath(lang)}#projetos`}>
-          <span>{t.explore}</span>
-        </Link>
       </div>
     </header>
   )

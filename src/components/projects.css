@@ -7,7 +7,7 @@
   position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: clamp(.75rem, 2vw, 2rem);
   margin-block-end: clamp(1.5rem, 3vw, 2.75rem);
 }
@@ -20,17 +20,10 @@
 }
 
 .project-gallery__star {
-  position: absolute;
-  inset-inline-end: calc(100% + clamp(.7rem, 1.7vw, 1.6rem));
+  flex: none;
   inline-size: clamp(1.75rem, 3vw, 3rem);
   block-size: auto;
   color: var(--gold);
-}
-
-.project-gallery__range {
-  flex: none;
-  color: var(--gold);
-  font: clamp(.72rem, 1.1vw, 1rem)/1.25 var(--mono);
 }
 
 .project-grid {
@@ -358,6 +351,21 @@
 
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
+    .project-card .project-visual { view-timeline-name: --project-entry; }
+    .project-card .project-visual::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(150deg, #800020, #420019);
+      pointer-events: none;
+      animation: uncover linear both;
+      animation-timeline: --project-entry;
+      animation-range: entry 0% entry 42%;
+    }
+    .project-card:focus-within .project-visual::after,
+    .project-card .project-visual:hover::after,
+    .project-card .project-visual--transition::after { display: none; }
     .project-card .project-visual {
       animation: project-frame-in linear both;
       animation-timeline: view();
@@ -388,6 +396,8 @@
   }
 }
 
+@keyframes uncover { to { clip-path: inset(0 0 100%); } from { clip-path: inset(0); } }
+
 @keyframes project-frame-in {
   from { clip-path: inset(0 0 13%); }
   to { clip-path: inset(0); }
@@ -399,19 +409,10 @@
 }
 
 @keyframes project-type-in {
-  from { translate: 0 .5rem; }
-  to { translate: 0; }
+  from { translate: 0 .85rem; opacity: .35; }
+  to { translate: 0; opacity: 1; }
 }
 
-@media (max-width: 950px) {
-  .project-gallery__star {
-    position: static;
-    flex: none;
-    margin-inline-end: -.3rem;
-  }
-
-  .project-gallery__head h2 { margin-inline-end: auto; }
-}
 
 @media (min-width: 651px) and (max-width: 1024px) {
   .project-card__heading h3 { font-size: clamp(1.1rem, 2.45vw, 1.55rem); }
@@ -423,7 +424,6 @@
     gap: .35rem .8rem;
   }
 
-  .project-gallery__range { grid-column: 2; }
   .project-grid { grid-template-columns: minmax(0, 1fr); }
 
   .project-card:nth-child(n) {

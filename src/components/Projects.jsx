@@ -87,10 +87,7 @@ export function Gallery({ lang }) {
           <svg className="project-gallery__star" width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true">
             <path d="M22 2v40M2 22h40M8 8l28 28M36 8 8 36" stroke="currentColor" strokeWidth="1.7" />
           </svg>
-          <h2 id="h-work">{text[lang].selected}</h2>
-          <span className="project-gallery__range" aria-hidden="true">
-            {projectNumber(0)} — {projectNumber(projects.length - 1)}
-          </span>
+          <h2 id="h-work">{text[lang].work}</h2>
         </header>
         <div className="project-grid">
           {projects.map((project, index) => (
