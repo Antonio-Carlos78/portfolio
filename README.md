@@ -16,7 +16,7 @@ npm run preview   # confere o resultado do build
 ## Colocar seus dados
 
 1. **Textos, nome, contatos e projetos:** `src/content.js`. O símbolo AC fica em `src/monogram.js`.
-2. **Foto:** a capa usa os recortes transparentes `editorial-*.webp`. Para usar outra foto, rode `npm run foto -- minha-foto.jpg` e defina `portrait: 'retrato'` e `hasPhoto: true`. O comando corta em 4:5 e gera AVIF, WebP e JPG.
+2. **Foto:** `site.portrait` em `src/content.js` escolhe entre `editorial-color` (cor com fundo transparente), `editorial` (P&B transparente) e `retrato` (cor opaco); as três versões ficam em `public/foto/`. `editorial-color-*.webp` combina a cor de `retrato-*` com o recorte alfa de `editorial-*`. Para gerar outro retrato, rode `npm run foto -- minha-foto.jpg` (corta em 4:5 e gera AVIF, WebP e JPG) e mantenha `hasPhoto: true`.
 3. **Capturas dos projetos:** coloque em `public/projetos/` e informe o caminho em `image`.
 4. **Currículo:** coloque os PDFs em `public/` e informe em `cv`.
 

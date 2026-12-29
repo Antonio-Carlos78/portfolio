@@ -14,8 +14,8 @@ export const site = {
   github: 'https://github.com/Antonio-Carlos78',
   instagram: 'https://www.instagram.com/t0ny.s7/',
   linkedin: '',
-  hasPhoto: true, // o comando "npm run foto" gera as imagens; depois mude para true
-  portrait: 'editorial',
+  hasPhoto: true, // "npm run foto" gera os recortes em public/foto/
+  portrait: 'editorial-color', // 'editorial-color' (cor + transparência), 'editorial' (P&B) ou 'retrato' (cor opaco)
   cv: { pt: '', en: '' }, // ex.: '/cv-pt.pdf' (coloque o PDF na pasta public)
   stack: {
     front: [
