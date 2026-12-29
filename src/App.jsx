@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router'
 import { site, projects, text } from './content.js'
-import { base, asset, parsePath, pathFor, homePath, projectPath, meta } from './routes.js'
+import { asset, parsePath, pathFor, homePath, meta } from './routes.js'
 import { letterPaths } from './monogram.js'
-import { projectIcon } from './icons.js'
+import { Project, ProjectCard } from './components/Projects.jsx'
+import { Definition } from './components/Definition.jsx'
 
 function Monogram() {
   const [a, b] = letterPaths(site.initials)
@@ -69,22 +70,6 @@ function Photo({ t }) {
       <source type="image/webp" srcSet={set('webp')} sizes={sizes} />
       <img className="photo" src={asset('foto/retrato-800.jpg')} width="800" height="1000" alt={`${t.photoAlt} ${site.name}`} fetchPriority="high" />
     </picture>
-  )
-}
-
-function Shot({ project, lang, className = '' }) {
-  if (!project.image) return <div className={`slot slot-shot ${className}`}>{text[lang].shot}</div>
-  const icon = projectIcon(project.icon)
-  return (
-    <figure className={`shot-wrap ${className}`}>
-      <img className="shot" src={asset(project.image)} width="1600" height="1000" loading="lazy" alt={`${text[lang].shot}: ${project[lang].name}`} />
-      <span className="shot-veil" aria-hidden="true">
-        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="square">
-          {icon.paths.map((d) => <path key={d} d={d} />)}
-          {icon.circles.map(([cx, cy, r]) => <circle key={`${cx}-${cy}-${r}`} cx={cx} cy={cy} r={r} />)}
-        </svg>
-      </span>
-    </figure>
   )
 }
 
@@ -173,17 +158,8 @@ function ProjectCarousel({ lang }) {
         onPointerCancel={endDrag}
         onDragStart={e => e.preventDefault()}
       >
-        {projects.map((p, i) => (
-          <article className="card" key={p.slug}>
-            <span className="label accent">{String(i + 1).padStart(2, '0')}</span>
-            <Shot project={p} lang={lang} />
-            <h3>{p[lang].name}</h3>
-            <p className="muted">{p[lang].summary}</p>
-            <span className="label">{p.stack}</span>
-            <Link className="more" to={projectPath(lang, p.slug)}>
-              {t.more}<span className="sr-only">: {p[lang].name}</span> →
-            </Link>
-          </article>
+        {projects.map((project, index) => (
+          <ProjectCard key={project.slug} project={project} index={index} lang={lang} />
         ))}
       </div>
     </section>
@@ -225,28 +201,11 @@ function Home({ lang }) {
         </div>
         <dl className="stack">
           {[['Front-end', site.stack.front], ['Back-end', site.stack.back], [t.infra, site.stack.infra]].map(([k, items]) => (
-            <div key={k}>
-              <dt className="label accent">{k}</dt>
-              <dd>
-                <ul className="stack-icons">
-                  {items.map((tech) => (
-                    <li key={tech.slug} className="stack-item" tabIndex={0}>
-                      <img
-                        className="stack-icon"
-                        src={`https://cdn.simpleicons.org/${tech.slug}/b0a3a1`}
-                        alt=""
-                        loading="lazy"
-                        width="28"
-                        height="28"
-                        aria-hidden="true"
-                      />
-                      <span className="stack-tip" role="tooltip">{tech.name}</span>
-                      <span className="sr-only">{tech.name}</span>
-                    </li>
-                  ))}
-                </ul>
-              </dd>
-            </div>
+            <Definition key={k} label={k} accent>
+              <ul className="stack-icons">
+                {items.map((tech) => <StackItem key={tech.slug} tech={tech} />)}
+              </ul>
+            </Definition>
           ))}
         </dl>
       </section>
@@ -276,45 +235,21 @@ function Home({ lang }) {
   )
 }
 
-function Project({ lang, project }) {
-  const t = text[lang]
-  const p = project[lang]
-  const number = String(projects.indexOf(project) + 1).padStart(2, '0')
+function StackItem({ tech }) {
   return (
-    <article className="case">
-      <header className="case-head">
-        <p className="label accent">{t.caseStudy} {number}{project.year ? ` · ${project.year}` : ''}</p>
-        <h1>{p.name}</h1>
-        <p className="lead">{p.summary}</p>
-      </header>
-      <Shot project={project} lang={lang} className="wide" />
-      <dl className="facts">
-        {p.role && <div><dt className="label">{t.role}</dt><dd>{p.role}</dd></div>}
-        {project.stack && <div><dt className="label">Stack</dt><dd>{project.stack}</dd></div>}
-        {p.duration && <div><dt className="label">{t.duration}</dt><dd>{p.duration}</dd></div>}
-        <div>
-          <dt className="label">{t.links}</dt>
-          <dd>
-            {project.demo || project.code ? (
-              <>
-                {project.demo && <a href={project.demo}>{p.demoLabel || 'Demo'}</a>}
-                {project.demo && project.code && ' · '}
-                {project.code && <a href={project.code}>{t.code}</a>}
-              </>
-            ) : t.private}
-          </dd>
-        </div>
-      </dl>
-      {p.problem && <section className="row"><h2>{t.problem}</h2><p>{p.problem}</p></section>}
-      {p.decisions && <section className="row"><h2>{t.decisions}</h2><p>{p.decisions}</p></section>}
-      {p.architecture?.length > 0 && (
-        <section className="row">
-          <h2>{t.architecture}</h2>
-          <ol className="flow">{p.architecture.map((step) => <li key={step}>{step}</li>)}</ol>
-        </section>
-      )}
-      {p.result && <section className="row"><h2>{t.result}</h2><p>{p.result}</p></section>}
-    </article>
+    <li className="stack-item" tabIndex={0}>
+      <img
+        className="stack-icon"
+        src={`https://cdn.simpleicons.org/${tech.slug}/b0a3a1`}
+        alt=""
+        loading="lazy"
+        width="28"
+        height="28"
+        aria-hidden="true"
+      />
+      <span className="stack-tip" role="tooltip">{tech.name}</span>
+      <span className="sr-only">{tech.name}</span>
+    </li>
   )
 }
 
