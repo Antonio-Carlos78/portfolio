@@ -1,4 +1,4 @@
-// AC compartilhado entre o cabeçalho, o rodapé e o favicon.
+// Monograma AC compartilhado entre o cabeçalho, o rodapé e o favicon.
 export const mark = 'M0 25 19 1H47L52 7H29L39 19H55L60 25H36L21 8 12 19H20L25 25Z'
 
 export function faviconSvg() {

@@ -3,32 +3,10 @@ import { Link, useNavigate } from 'react-router'
 import { projects, text } from '../content.js'
 import { asset, homePath, projectPath } from '../routes.js'
 import { Definition } from './Definition.jsx'
-
-const projectText = {
-  pt: {
-    selected: 'Projetos selecionados',
-    backToWork: 'Voltar aos projetos',
-    contribution: 'Minha contribuição',
-    privateLinks: 'Código e demonstração indisponíveis publicamente.',
-  },
-  en: {
-    selected: 'Selected projects',
-    backToWork: 'Back to projects',
-    contribution: 'My contribution',
-    privateLinks: 'The source code and demo are private.',
-  },
-}
+import { BalancedText } from './BalancedText.jsx'
 
 function projectNumber(index) {
   return String(index + 1).padStart(2, '0')
-}
-
-function ProjectArrow({ back = false }) {
-  return (
-    <svg className="project-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d={back ? 'M20 12H4m7-7-7 7 7 7' : 'M5 19 19 5M7 5h12v12'} stroke="currentColor" strokeWidth="1.5" />
-    </svg>
-  )
 }
 
 function Shot({ project, lang, isCase = false }) {
@@ -56,7 +34,7 @@ function Shot({ project, lang, isCase = false }) {
       ) : (
         <div className="project-visual__diagram" aria-hidden="true">
           <ol>
-            {p.architecture?.map((step) => <li key={step}>{step}</li>)}
+            {(p.diagram ?? p.architecture)?.map((step) => <li key={step}>{step}</li>)}
           </ol>
         </div>
       )}
@@ -90,12 +68,11 @@ function ProjectCard({ project, index, lang }) {
         <Shot project={project} lang={lang} />
         <div className="project-card__heading">
           <span className="project-number" aria-hidden="true">{projectNumber(index)}</span>
-          <h3>{project.slug === 'voxly' ? 'Voxly' : p.name}</h3>
-          <ProjectArrow />
+          <h3>{p.cardTitle ?? p.name}</h3>
         </div>
       </Link>
       <div className="project-card__notes">
-        <p>{p.summary}</p>
+        <p><BalancedText>{p.summary}</BalancedText></p>
         <p className="project-card__stack">{project.stack}</p>
       </div>
     </article>
@@ -110,7 +87,7 @@ export function Gallery({ lang }) {
           <svg className="project-gallery__star" width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true">
             <path d="M22 2v40M2 22h40M8 8l28 28M36 8 8 36" stroke="currentColor" strokeWidth="1.7" />
           </svg>
-          <h2 id="h-work">{projectText[lang].selected}</h2>
+          <h2 id="h-work">{text[lang].selected}</h2>
           <span className="project-gallery__range" aria-hidden="true">
             {projectNumber(0)} — {projectNumber(projects.length - 1)}
           </span>
@@ -130,14 +107,13 @@ function CaseSection({ title, children }) {
   return (
     <section className="project-case__section">
       <h2>{title}</h2>
-      {typeof children === 'string' ? <p>{children}</p> : children}
+      {typeof children === 'string' ? <p><BalancedText>{children}</BalancedText></p> : children}
     </section>
   )
 }
 
 export function Project({ lang, project }) {
   const t = text[lang]
-  const copy = projectText[lang]
   const p = project[lang]
   const number = projectNumber(projects.indexOf(project))
 
@@ -146,25 +122,24 @@ export function Project({ lang, project }) {
       <div className="container">
         <header className="project-case__head">
           <Link className="project-case__back" to={`${homePath(lang)}#projetos`}>
-            <ProjectArrow back />
-            {copy.backToWork}
+            {t.backToWork}
           </Link>
           <p className="project-case__eyebrow">{t.caseStudy} / {number}{project.year ? ` · ${project.year}` : ''}</p>
           <h1>{p.name}</h1>
-          <p className="project-case__summary">{p.summary}</p>
+          <p className="project-case__summary"><BalancedText>{p.summary}</BalancedText></p>
         </header>
         <Shot project={project} lang={lang} isCase />
         <dl className="project-case__facts">
-          <Definition label={copy.contribution}>{p.role}</Definition>
+          <Definition label={t.contribution}>{p.role}</Definition>
           <Definition label="Stack">{project.stack}</Definition>
           <Definition label={t.duration}>{p.duration}</Definition>
           <Definition label={t.links}>
             {project.demo || project.code ? (
               <span className="project-case__links">
-                {project.demo && <a href={project.demo}>{p.demoLabel || 'Demo'} <ProjectArrow /></a>}
-                {project.code && <a href={project.code}>{t.code} <ProjectArrow /></a>}
+                {project.demo && <a href={project.demo}>{p.demoLabel || t.demo}</a>}
+                {project.code && <a href={project.code}>{t.code}</a>}
               </span>
-            ) : copy.privateLinks}
+            ) : t.privateLinks}
           </Definition>
         </dl>
         <div className="project-case__body">

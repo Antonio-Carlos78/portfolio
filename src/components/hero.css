@@ -6,7 +6,7 @@
   content: '';
   position: absolute;
   z-index: -1;
-  inset: calc(-1 * clamp(72px, 5.4vw, 94px)) 0 auto;
+  inset: calc(-1 * var(--nav-height)) 0 auto;
   height: calc(100% + clamp(300px, 32vw, 550px));
   background: radial-gradient(ellipse at 50% 5%, #820021 0%, #610018 38%, transparent 70%), linear-gradient(to bottom, #690019 0%, #410012 48%, var(--bg) 100%);
   pointer-events: none;
@@ -23,41 +23,44 @@
 }
 .hero-composition {
   position: relative;
-  height: clamp(260px, 24.2vw, 420px);
+  height: clamp(220px, 24.5vw, 425px);
 }
 .hero-title {
   position: absolute;
-  inset: 5% 0 auto;
+  inset: 39% 0 auto;
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   margin: 0;
   color: var(--ivory);
-  font: 400 clamp(5rem, 18vw, 19.5rem)/.83 var(--display);
+  font: 400 min(18vw, 315px)/.88 var(--display);
   letter-spacing: .006em;
   white-space: nowrap;
 }
-.hero-title-full, .hero-title-stack { animation: hero-word .8s var(--ease) both; }
-.hero-title-stack { animation-delay: .08s; }
+.hero-first, .hero-last { animation: hero-word .8s var(--ease) both; }
+.hero-first { --start: inset(-20% 100% -20% 0); }
+.hero-last { --start: inset(-20% 0 -20% 100%); animation-delay: .08s; }
+.frame:has(.opening) .hero-title span,
+.frame:has(.opening) .hero-portrait img { animation-delay: .5s; }
 .hero-portrait {
   position: absolute;
   z-index: 1;
-  width: 46%;
-  height: min(122%, 30vw);
-  bottom: -4%;
+  width: auto;
+  aspect-ratio: 4 / 5;
+  height: min(126%, 31vw, 535px);
+  bottom: -10%;
   left: 50%;
   transform: translateX(-50%);
   overflow: hidden;
   pointer-events: none;
 
-  mask-image: linear-gradient(#000 75%, transparent 99%), linear-gradient(to right,transparent,black 14% 81%,transparent 98%);
-  mask-composite: intersect;
+  mask-image: linear-gradient(#000 86%, transparent);
 }
 .hero-portrait img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  mask-image: radial-gradient(ellipse 42% 78% at 49% 34%, black 70%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent, black 12% 86%, transparent);
   object-position: center bottom;
   animation: hero-photo .9s var(--ease) both;
 }
@@ -65,29 +68,26 @@
   position: absolute;
   z-index: 2;
   top: 0;
-  left: 57%;
+  left: 59%;
   color: var(--gold);
   font: 400 clamp(2rem, 3.5vw, 3.5rem)/1 var(--sans);
 }
-.hero-signature, .hero-cta { position: absolute; z-index: 2; bottom: 0; animation: hero-detail .7s var(--ease) .25s both; }
+.hero-signature, .hero-cta { position: absolute; z-index: 2; bottom: 3%; animation: hero-detail .7s var(--ease) .25s both; }
 .hero-signature { left: 0; }
-.hero-signature p { color: var(--gold); font: italic 400 clamp(2rem, 3.5vw, 3.75rem)/1 var(--italic); }
-.hero-signature span { font-size: clamp(.9rem, 1.4vw, 1.25rem); }
-.hero-cta { right: 0; display: inline-flex; align-items: center; gap: 14px; min-height: 48px; font-size: clamp(.9rem, 1.35vw, 1.2rem); }
+.hero-signature p { color: var(--gold); font: italic 400 clamp(1.25rem, 2.45vw, 2.7rem)/1.15 var(--italic); }
+.hero-signature span { font-size: clamp(.9rem, 1.35vw, 1.45rem); }
+.hero-cta { right: 0; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: .35em; min-height: 48px; font-size: clamp(.9rem, 1.35vw, 1.2rem); }
 .hero-cta:hover { color: var(--gold); }
-.hero-cta-arrow { display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid currentColor; border-radius: 50%; font-size: 1.5rem; transition: transform .28s var(--ease); }
-.hero-cta:hover .hero-cta-arrow { transform: translate(4px, 4px); }
-@keyframes hero-word { from { opacity: 0; clip-path: inset(0 50%); } to { opacity: 1; clip-path: inset(-20%); } }
+@keyframes hero-word { from { opacity: 0; clip-path: var(--start); } to { opacity: 1; clip-path: inset(-20%); } }
 @keyframes hero-photo { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes hero-detail { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 @media (min-width: 761px) {
-  .hero-title-full { transform-origin: left top; transform: scale(.98,1.12); }
-  .hero-title-stack { transform-origin: right top; transform: scale(.745,1.12); }
+  .hero-title { z-index: 2; }
   .hero-title span { position: absolute; }
-  .hero-title-stack { right: 0; }
-  .hero-star { top: -9%; }
-  .hero-signature p { font-size: min(3.3vw, 3.6rem); }
-  .hero-cta { bottom: 3%; }
+  .hero-first { transform-origin: left center; transform: translateY(-50%) scale(.54, 1.1); }
+  .hero-last { right: 0; transform-origin: right center; transform: translateY(-50%) scale(.61, 1.1); }
+  .hero-star { top: -9%; left: 57%; }
+  .hero-cta { bottom: 5%; }
 }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: scroll()) {
@@ -96,24 +96,16 @@
 }
 @keyframes orbit { to { rotate: 1turn; } }
 @media (max-width: 760px) {
-  .hero-composition { height: clamp(490px, 135vw, 650px); }
-  .hero-title { top: 5%; font-size: clamp(4.25rem, 17.3vw, 8.2rem); letter-spacing: 0; }
-  .hero-portrait { width: 90%; height: 72%; bottom: 7%; }
-  .hero-star { top: 24%; left: 75%; }
-  .hero-signature { bottom: 4%; }
-  .hero-signature p { font-size: clamp(1.8rem, 7vw, 3rem); }
-  .hero-cta { bottom: 4%; gap: 8px; font-size: .85rem; }
-  .hero-cta-arrow { width: 38px; height: 38px; font-size: 1.2rem; }
-}
-@media (min-width: 540px) and (max-width: 760px) {
-  .hero-portrait { height: 66%; }
-  .hero-star { top: 29%; }
-}
-@media (max-width: 410px) {
-  .hero-cta { bottom: -6%; }
-  .hero-composition { margin-bottom: 40px; }
+  .hero-composition { display: flex; flex-direction: column; align-items: center; height: auto; }
+  .hero-title { position: static; width: 100%; font-size: 15vw; letter-spacing: 0; transform: scaleY(1.34); transform-origin: top; }
+  .hero-portrait { position: static; transform: none; width: min(82%, 350px); flex: none; height: auto; margin-top: 6vw; }
+  .hero-portrait img { height: auto; }
+  .hero-star { top: 24vw; left: 80%; }
+  .hero-signature, .hero-cta { position: relative; bottom: auto; text-align: center; }
+  .hero-signature { margin-top: -.5rem; }
+  .hero-signature p { font-size: clamp(1.4rem, 6.7vw, 2.75rem); }
+  .hero-cta { justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-title-full, .hero-title-stack, .hero-portrait img, .hero-signature, .hero-cta { animation: none; }
-  .hero-cta-arrow { transition: none; }
+  .hero-first, .hero-last, .hero-portrait img, .hero-signature, .hero-cta { animation: none; }
 }

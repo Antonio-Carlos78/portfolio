@@ -31,9 +31,12 @@ Comando de build: `npm run build`. Pasta de saída: `dist`. Ajuste `site.url` an
 
 | Arquivo | Função |
 | --- | --- |
-| `src/App.jsx` | Componentes e páginas |
+| `src/App.jsx` | Roteamento e layout base |
+| `src/components/` | Páginas, navegação, projetos e componentes utilitários |
+| `src/content.js` | Dados e textos PT/EN |
 | `src/routes.js` | Endereços PT/EN e títulos |
-| `src/monogram.js` | Monograma gerado pelas iniciais |
+| `src/monogram.js` | Monograma AC e favicon |
+| `src/tech.js` | Ícones das tecnologias |
 | `src/styles.css` | Cores, tipografia e layout |
 | `scripts/prerender.js` | HTML por página, SEO, sitemap |
 

@@ -63,7 +63,7 @@ for (const lang of ['pt', 'en']) {
 }
 await save('dist/index.html', page('/'))
 await save('dist/404.html', page(notFoundPath('pt')))
-await save('dist/favicon.svg', faviconSvg(site.initials))
+await save('dist/favicon.svg', faviconSvg())
 await save(
   'dist/sitemap.xml',
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable.map((u) => `  <url><loc>${site.url}${u}</loc></url>`).join('\n')}\n</urlset>\n`,
@@ -71,6 +71,6 @@ await save(
 await save('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`)
 await rm('dist-ssr', { recursive: true, force: true })
 
-const pending = JSON.stringify({ site, projects }).match(/\[[^\]"{}]*[A-ZÀ-Ú][^\]"{}]*\]|seudominio|Nome Sobrenome/g)
+const pending = JSON.stringify({ site, projects }).match(/seudominio|Nome Sobrenome/g)
 console.log(`\n${indexable.length} páginas geradas em dist/.`)
 if (pending) console.log(`ATENÇÃO: ainda há ${pending.length} dados provisórios em src/content.js. Não publique assim.`)

@@ -11,20 +11,19 @@ export function Hero({ lang }) {
     <header className="hero-editorial">
       <div className="hero-composition container">
         <h1 className="hero-title" aria-label={`${site.name} — ${site.role[lang]}`}>
-          <span className="hero-title-full" aria-hidden="true">FULL</span>
-          <span className="hero-title-stack" aria-hidden="true">STACK</span>
+          <span className="hero-first" aria-hidden="true">ANTONIO</span>
+          <span className="hero-last" aria-hidden="true">CARLOS</span>
         </h1>
         {site.hasPhoto && <div className="hero-portrait">
           <img src={portrait(800)} srcSet={portraits} sizes="(max-width: 760px) 80vw, 28vw" width="800" height="1000" alt={`${t.photoAlt} ${site.name}`} fetchPriority="high" />
         </div>}
         <span className="hero-star" aria-hidden="true">✳</span>
         <div className="hero-signature">
-          <p>{site.name}</p>
-          <span>{lang === 'pt' ? 'Desenvolvedor' : 'Developer'}</span>
+          <p>{site.role[lang]}</p>
+          <span>{t.tagline}</span>
         </div>
         <Link className="hero-cta" to={`${homePath(lang)}#projetos`}>
-          <span className="hero-cta-arrow" aria-hidden="true">↘</span>
-          <span>{lang === 'pt' ? 'Explorar projetos' : 'Explore projects'}</span>
+          <span>{t.explore}</span>
         </Link>
       </div>
     </header>
