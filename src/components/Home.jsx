@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { projects, site, text } from '../content.js'
 import { asset, homePath, projectPath } from '../routes.js'
@@ -20,13 +21,25 @@ function updateProjectGlow(event) {
 }
 
 export function Home({ lang }) {
+  const hero = useRef(null)
+  const [showBackToTop, setShowBackToTop] = useState(false)
   const t = text[lang]
   const home = homePath(lang)
   const stacks = [site.stack.front, site.stack.back, site.stack.infra]
 
+  useEffect(() => {
+    const element = hero.current
+    if (!element || !('IntersectionObserver' in window)) return
+    const observer = new IntersectionObserver(([entry]) => {
+      setShowBackToTop(!entry.isIntersecting)
+    })
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [])
+
   return (
     <>
-      <section className="hero" id="inicio">
+      <section className="hero" id="inicio" ref={hero}>
         <video className="hero-video" autoPlay muted loop playsInline preload="metadata" aria-hidden="true">
           <source src={asset('media/hero.mp4')} type="video/mp4" />
         </video>
@@ -123,8 +136,8 @@ export function Home({ lang }) {
             </div>
           </div>
         </div>
-        <Link className="back-to-top" to={`${home}#inicio`} aria-label={t.backToTop} title={t.backToTop}><span aria-hidden="true">↑</span></Link>
       </section>
+      <Link className={`back-to-top${showBackToTop ? ' is-visible' : ''}`} to={`${home}#inicio`} aria-label={t.backToTop} title={t.backToTop} tabIndex={showBackToTop ? 0 : -1}><span aria-hidden="true">↑</span></Link>
     </>
   )
 }
