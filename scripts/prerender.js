@@ -28,14 +28,13 @@ function page(url) {
       `<meta property="og:url" content="${abs(route.lang)}">`,
       `<meta property="og:locale" content="${route.lang === 'pt' ? 'pt_BR' : 'en_US'}">`,
     )
-    if (site.hasPhoto) tags.push(`<meta property="og:image" content="${site.url}/foto/retrato-1200.jpg">`)
     const person = {
       '@context': 'https://schema.org',
       '@type': 'Person',
       name: site.name,
       jobTitle: site.role[route.lang],
       url: site.url,
-      sameAs: [site.github, site.instagram, site.linkedin].filter(Boolean),
+      sameAs: [site.github, site.instagram].filter(Boolean),
     }
     tags.push(`<script type="application/ld+json">${JSON.stringify(person).replace(/</g, '\\u003c')}</script>`)
   }

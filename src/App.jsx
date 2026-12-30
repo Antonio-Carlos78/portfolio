@@ -2,9 +2,10 @@ import { useEffect, useRef } from 'react'
 import { useLocation } from 'react-router'
 import { text } from './content.js'
 import { parsePath, meta } from './routes.js'
-import { Nav } from './components/Nav.jsx'
+import { Header } from './components/Header.jsx'
+import { Footer } from './components/Footer.jsx'
 import { Home } from './components/Home.jsx'
-import { Project } from './components/Projects.jsx'
+import { Project } from './components/Project.jsx'
 import { NotFound } from './components/NotFound.jsx'
 
 export default function App() {
@@ -33,15 +34,33 @@ export default function App() {
     previous.current = { location, page: `${route.page}:${route.project?.slug}` }
   }, [pathname, hash])
 
+  useEffect(() => {
+    const el = main.current
+    if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return
+    const targets = el.querySelectorAll('.section-top,.project,.about-grid,.contact .wrap,.case-visual,.case-facts,.case-section')
+    const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-in')
+        observer.unobserve(entry.target)
+      }
+    }), { threshold: .08 })
+    targets.forEach((target) => {
+      target.classList.add('reveal')
+      observer.observe(target)
+    })
+    return () => observer.disconnect()
+  }, [pathname])
+
   return (
-    <div className="frame">
+    <div className="site">
       <a className="skip" href="#conteudo">{t.skip}</a>
-      <Nav route={route} />
+      <Header route={route} />
       <main id="conteudo" ref={main} tabIndex="-1">
         {route.page === 'home' && <Home lang={route.lang} />}
         {route.page === 'project' && <Project lang={route.lang} project={route.project} />}
         {route.page === 'notFound' && <NotFound lang={route.lang} />}
       </main>
+      <Footer lang={route.lang} />
     </div>
   )
 }

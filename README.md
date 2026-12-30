@@ -1,6 +1,6 @@
-# Portfólio — Arquitetura em carmim
+# Portfólio — Antonio Carlos
 
-React + JavaScript (Vite), bilíngue PT/EN, tema escuro.
+React + JavaScript (Vite), bilíngue PT/EN, tema escuro em carmim.
 
 ## Rodar
 
@@ -15,10 +15,9 @@ npm run preview   # confere o resultado do build
 
 ## Colocar seus dados
 
-1. **Textos, nome, contatos e projetos:** `src/content.js`. O símbolo AC fica em `src/monogram.js`.
-2. **Foto:** `site.portrait` em `src/content.js` escolhe entre `editorial-color` (cor com fundo transparente), `editorial` (P&B transparente) e `retrato` (cor opaco); as três versões ficam em `public/foto/`. `editorial-color-*.webp` combina a cor de `retrato-*` com o recorte alfa de `editorial-*`. Para gerar outro retrato, rode `npm run foto -- minha-foto.jpg` (corta em 4:5 e gera AVIF, WebP e JPG) e mantenha `hasPhoto: true`.
-3. **Capturas dos projetos:** coloque em `public/projetos/` e informe o caminho em `image`.
-4. **Currículo:** coloque os PDFs em `public/` e informe em `cv`.
+1. **Textos, nome e contatos:** `src/content.js` (`site` e `text`).
+2. **Projetos:** `projects` em `src/content.js`, com `image` apontando para um arquivo em `public/media/`.
+3. **Vídeo, imagens, textura e fonte:** `public/media/`. A fonte Funnel e sua licença ficam em `public/media/fonts/`.
 
 O build avisa enquanto houver dados provisórios.
 
@@ -31,17 +30,19 @@ Comando de build: `npm run build`. Pasta de saída: `dist`. Ajuste `site.url` an
 
 | Arquivo | Função |
 | --- | --- |
-| `src/App.jsx` | Roteamento e layout base |
-| `src/components/` | Páginas, navegação, projetos e componentes utilitários |
+| `src/App.jsx` | Rotas, foco/scroll e animações de entrada |
+| `src/components/Header.jsx` | Cabeçalho, menu e troca de idioma |
+| `src/components/Footer.jsx` | Rodapé |
+| `src/components/Home.jsx` | Hero, projetos, sobre e contato |
+| `src/components/Project.jsx` | Estudo de caso |
+| `src/components/NotFound.jsx` | Página 404 |
 | `src/content.js` | Dados e textos PT/EN |
-| `src/routes.js` | Endereços PT/EN e títulos |
-| `src/monogram.js` | Monograma AC e favicon |
-| `src/tech.js` | Ícones das tecnologias |
-| `src/styles.css` | Cores, tipografia e layout |
+| `src/routes.js` | Endereços PT/EN e metadados |
+| `src/styles.css` | Estilos e tipografia |
 | `scripts/prerender.js` | HTML por página, SEO, sitemap |
 
 ## Antes de publicar
 
 - Testar no seu celular e só com o teclado.
 - Rodar o Lighthouse no endereço final.
-- Testar o monograma na aba do navegador.
+- Conferir o favicon na aba do navegador.
