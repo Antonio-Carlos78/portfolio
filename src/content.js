@@ -13,7 +13,7 @@ export const site = {
     front: [
       'React 19', 'TypeScript', 'HTML5', 'CSS3', 'Tailwind CSS', 'Alpine.js', 'Electron',
     ],
-    back: ['PHP 8.3', 'Laravel 13', 'Livewire v4'],
+    back: ['PHP 8.3', 'Laravel 13', 'Livewire v4', 'Rust'],
     infra: [
       'MySQL', 'PostgreSQL', 'SQLite', 'Docker', 'Git', 'LiveKit', 'Socket.IO', 'n8n',
     ],

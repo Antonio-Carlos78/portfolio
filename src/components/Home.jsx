@@ -4,6 +4,7 @@ import { projects, site, text } from '../content.js'
 import { asset, homePath, projectPath } from '../routes.js'
 import { arrow } from '../icons.jsx'
 import { ProjectMedia, ProjectTags, projectNumber } from './ProjectElements.jsx'
+import { HeroScene } from './HeroScene.jsx'
 
 const techIcons = {
   'React 19': 'react', TypeScript: 'typescript', HTML5: 'html5', CSS3: 'css',
@@ -40,9 +41,7 @@ export function Home({ lang }) {
   return (
     <>
       <section className="hero" id="inicio" ref={hero}>
-        <video className="hero-video" autoPlay muted loop playsInline preload="metadata" aria-hidden="true">
-          <source src={asset('media/hero.mp4')} type="video/mp4" />
-        </video>
+        <HeroScene />
         <div className="hero-grid wrap">
           <div className="hero-copy">
             <div className="eyebrow"><span className="dash" /><span>{t.role}</span></div>
@@ -53,7 +52,7 @@ export function Home({ lang }) {
               <Link className="secondary" to={`${home}#contato`}>{t.talk}</Link>
             </div>
           </div>
-          <div className="hero-art" aria-hidden="true"><div className="art-fade" /></div>
+          <div className="hero-art" aria-hidden="true" />
         </div>
       </section>
 
@@ -137,7 +136,7 @@ export function Home({ lang }) {
           </div>
         </div>
       </section>
-      <Link className={`back-to-top${showBackToTop ? ' is-visible' : ''}`} to={`${home}#inicio`} aria-label={t.backToTop} title={t.backToTop} tabIndex={showBackToTop ? 0 : -1}><span aria-hidden="true">↑</span></Link>
+      <Link className={`back-to-top${showBackToTop ? ' is-visible' : ''}`} to={`${home}#inicio`} onClick={() => hero.current?.scrollIntoView()} aria-label={t.backToTop} title={t.backToTop} tabIndex={showBackToTop ? 0 : -1}><span aria-hidden="true">↑</span></Link>
     </>
   )
 }
