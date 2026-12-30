@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import { faviconSvg } from './src/favicon.js'
+import { faviconSvg } from './src/monogram.js'
 
 const base = '/portfolio/'
 

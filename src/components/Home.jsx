@@ -4,6 +4,14 @@ import { asset, homePath, projectPath } from '../routes.js'
 import { arrow } from '../icons.jsx'
 import { ChatArt } from './ChatArt.jsx'
 
+const techIcons = {
+  'React 19': 'react', TypeScript: 'typescript', HTML5: 'html5', CSS3: 'css',
+  'Tailwind CSS': 'tailwindcss', 'Alpine.js': 'alpinedotjs', Electron: 'electron',
+  'PHP 8.3': 'php', 'Laravel 13': 'laravel', 'Livewire v4': 'livewire',
+  MySQL: 'mysql', PostgreSQL: 'postgresql', SQLite: 'sqlite', Docker: 'docker',
+  Git: 'git', LiveKit: 'livekit', 'Socket.IO': 'socketdotio', n8n: 'n8n',
+}
+
 export function Home({ lang }) {
   const t = text[lang]
   const home = homePath(lang)
@@ -25,17 +33,12 @@ export function Home({ lang }) {
               <Link className="secondary" to={`${home}#contato`}>{t.talk}</Link>
             </div>
           </div>
-          <div className="hero-art" aria-hidden="true"><div className="art-fade" /><span className="art-coordinate">AC / 01</span></div>
+          <div className="hero-art" aria-hidden="true"><div className="art-fade" /></div>
         </div>
-        <div className="hero-bottom wrap"><span>PORTFOLIO / 2026</span><Link to={`${home}#projetos`}>{t.explore} <span className="arrow">↓</span></Link></div>
       </section>
 
       <section className="projects section" id="projetos" aria-labelledby="ref-projects">
         <div className="wrap">
-          <div className="section-top">
-            <div><div className="kicker"><span>01</span> / PORTFOLIO</div><h2 id="ref-projects">{t.work}</h2></div>
-            <p>{t.projectIntro}</p>
-          </div>
           <div className="project-grid">
             {projects.map((project, index) => (
               <article
@@ -68,26 +71,43 @@ export function Home({ lang }) {
 
       <section className="about section" id="sobre" aria-labelledby="ref-about">
         <div className="wrap about-grid">
-          <div>
-            <div className="kicker"><span>02</span> / PROFILE</div>
+          <div className="about-copy">
             <h2 id="ref-about">{t.about}</h2>
             <div className="location">⌖ &nbsp; {site.location}</div>
-          </div>
-          <div>
+            <p className="about-lead">{t.lead}</p>
             <p className="bio">{t.bio}</p>
-            {stacks.map((group, index) => (
-              <div key={t.stack[index]}>
-                <div className="stack-heading">{t.stack[index]}</div>
-                <div className="tags">{group.map((name) => <span className="tech" key={name}>{name}</span>)}</div>
-              </div>
-            ))}
+          </div>
+          <div className="about-content">
+            <div className="about-skills">
+              {stacks.map((group, index) => (
+                <div className="skill-group" key={t.stack[index]}>
+                  <h3 className="stack-heading">{t.stack[index]}</h3>
+                  <ul className="skill-list">
+                    {group.map((name) => (
+                      <li className="skill-icon" tabIndex={0} data-name={name} key={name}>
+                        <img src={asset(`media/tech/${techIcons[name]}.svg`)} width="28" height="28" alt="" loading="lazy" />
+                        <span className="sr-only">{name}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <div className="about-projects">
+              <h3 className="stack-heading">{t.inPractice}</h3>
+              {projects.map((project) => (
+                <Link key={project.slug} to={projectPath(lang, project.slug)}>
+                  <span>{project[lang].name}</span>
+                  <small>{project.stack.split(', ').slice(0, 2).join(' · ')}</small>
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
       <section className="contact section" id="contato" aria-labelledby="ref-contact">
         <div className="wrap">
-          <div className="kicker"><span>03</span> / CONTACT</div>
           <h2 id="ref-contact">{t.contactTitle}</h2>
           <a className="primary specular-button" href={`mailto:${site.email}`}>{t.email} {arrow}</a>
           <div className="social">

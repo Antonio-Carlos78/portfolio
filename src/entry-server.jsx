@@ -5,7 +5,7 @@ import { base } from './routes.js'
 
 export { site, projects, text } from './content.js'
 export { base, asset, withBase, parsePath, pathFor, meta, homePath, projectPath, notFoundPath } from './routes.js'
-export { faviconSvg } from './favicon.js'
+export { faviconSvg } from './monogram.js'
 
 export const render = (url) =>
   renderToString(

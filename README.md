@@ -38,6 +38,7 @@ Comando de build: `npm run build`. Pasta de saída: `dist`. Ajuste `site.url` an
 | `src/components/NotFound.jsx` | Página 404 |
 | `src/content.js` | Dados e textos PT/EN |
 | `src/routes.js` | Endereços PT/EN e metadados |
+| `src/monogram.js` | Monograma AC e favicon |
 | `src/styles.css` | Estilos e tipografia |
 | `scripts/prerender.js` | HTML por página, SEO, sitemap |
 
