@@ -2,7 +2,7 @@ name: Deploy portfolio
 
 on:
   push:
-    branches: [main]
+    branches: [main, Port-ajuste-belq]
   workflow_dispatch:
 
 permissions:
