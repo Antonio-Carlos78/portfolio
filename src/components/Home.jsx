@@ -2,7 +2,7 @@ import { Link } from 'react-router'
 import { projects, site, text } from '../content.js'
 import { asset, homePath, projectPath } from '../routes.js'
 import { arrow } from '../icons.jsx'
-import { ChatArt } from './ChatArt.jsx'
+import { ProjectMedia, ProjectTags, projectNumber } from './ProjectElements.jsx'
 
 const techIcons = {
   'React 19': 'react', TypeScript: 'typescript', HTML5: 'html5', CSS3: 'css',
@@ -10,6 +10,13 @@ const techIcons = {
   'PHP 8.3': 'php', 'Laravel 13': 'laravel', 'Livewire v4': 'livewire',
   MySQL: 'mysql', PostgreSQL: 'postgresql', SQLite: 'sqlite', Docker: 'docker',
   Git: 'git', LiveKit: 'livekit', 'Socket.IO': 'socketdotio', n8n: 'n8n',
+}
+
+function updateProjectGlow(event) {
+  if (event.pointerType !== 'mouse') return
+  const rect = event.currentTarget.getBoundingClientRect()
+  event.currentTarget.style.setProperty('--pointer-x', `${event.clientX - rect.left}px`)
+  event.currentTarget.style.setProperty('--pointer-y', `${event.clientY - rect.top}px`)
 }
 
 export function Home({ lang }) {
@@ -44,23 +51,16 @@ export function Home({ lang }) {
               <article
                 className="project"
                 key={project.slug}
-                onPointerMove={(event) => {
-                  if (event.pointerType !== 'mouse') return
-                  const rect = event.currentTarget.getBoundingClientRect()
-                  event.currentTarget.style.setProperty('--pointer-x', `${event.clientX - rect.left}px`)
-                  event.currentTarget.style.setProperty('--pointer-y', `${event.clientY - rect.top}px`)
-                }}
+                onPointerMove={updateProjectGlow}
               >
                 <div className="project-image">
-                  {project.image
-                    ? <img loading="lazy" src={asset(project.image)} alt={project[lang].name} />
-                    : <ChatArt lang={lang} />}
-                  <span className="project-index">{String(index + 1).padStart(2, '0')}</span>
+                  <ProjectMedia project={project} lang={lang} />
+                  <span className="project-index">{projectNumber(index)}</span>
                 </div>
                 <div className="project-body">
                   <h3>{project[lang].name}</h3>
                   <p>{project[lang].summary}</p>
-                  <div className="tags">{project.stack.split(', ').map((tag) => <span className="tech" key={tag}>{tag}</span>)}</div>
+                  <ProjectTags stack={project.stack} />
                   <Link className="case" to={projectPath(lang, project.slug)}>{t.case} {arrow}</Link>
                 </div>
               </article>
@@ -74,7 +74,6 @@ export function Home({ lang }) {
           <div className="about-copy">
             <h2 id="ref-about">{t.about}</h2>
             <div className="location">⌖ &nbsp; {site.location}</div>
-            <p className="about-lead">{t.lead}</p>
             <p className="bio">{t.bio}</p>
           </div>
           <div className="about-content">
@@ -107,14 +106,24 @@ export function Home({ lang }) {
       </section>
 
       <section className="contact section" id="contato" aria-labelledby="ref-contact">
-        <div className="wrap">
-          <h2 id="ref-contact">{t.contactTitle}</h2>
-          <a className="primary specular-button" href={`mailto:${site.email}`}>{t.email} {arrow}</a>
-          <div className="social">
-            <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            <a href={site.instagram} target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+        <div className="wrap contact-layout">
+          <div className="contact-copy">
+            <span className="contact-kicker">{t.contact}</span>
+            <h2 id="ref-contact">{t.contactTitle}</h2>
+          </div>
+          <div className="contact-actions">
+            <p>{t.contactInvite}</p>
+            <div className="contact-buttons">
+              <a className="primary specular-button" href={site.whatsappUrl} target="_blank" rel="noopener noreferrer">{t.whatsapp} {arrow}</a>
+            </div>
+            <div className="contact-social">
+              <a href={`mailto:${site.email}`}>{t.email}</a>
+              <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a href={site.instagram} target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+            </div>
           </div>
         </div>
+        <Link className="back-to-top" to={`${home}#inicio`} aria-label={t.backToTop} title={t.backToTop}><span aria-hidden="true">↑</span></Link>
       </section>
     </>
   )

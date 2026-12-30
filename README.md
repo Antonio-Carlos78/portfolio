@@ -32,9 +32,9 @@ Comando de build: `npm run build`. Pasta de saída: `dist`. Ajuste `site.url` an
 | --- | --- |
 | `src/App.jsx` | Rotas, foco/scroll e animações de entrada |
 | `src/components/Header.jsx` | Cabeçalho, menu e troca de idioma |
-| `src/components/Footer.jsx` | Rodapé |
 | `src/components/Home.jsx` | Hero, projetos, sobre e contato |
 | `src/components/Project.jsx` | Estudo de caso |
+| `src/components/ProjectElements.jsx` | Imagens e etiquetas compartilhadas dos projetos |
 | `src/components/NotFound.jsx` | Página 404 |
 | `src/content.js` | Dados e textos PT/EN |
 | `src/routes.js` | Endereços PT/EN e metadados |

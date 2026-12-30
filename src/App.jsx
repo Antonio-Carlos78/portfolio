@@ -3,7 +3,6 @@ import { useLocation } from 'react-router'
 import { text } from './content.js'
 import { parsePath, meta } from './routes.js'
 import { Header } from './components/Header.jsx'
-import { Footer } from './components/Footer.jsx'
 import { Home } from './components/Home.jsx'
 import { Project } from './components/Project.jsx'
 import { NotFound } from './components/NotFound.jsx'
@@ -37,7 +36,7 @@ export default function App() {
   useEffect(() => {
     const el = main.current
     if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return
-    const targets = el.querySelectorAll('.section-top,.project,.about-grid,.contact .wrap,.case-visual,.case-facts,.case-section')
+    const targets = el.querySelectorAll('.project,.about-grid,.contact .wrap,.case-visual,.case-facts,.case-section')
     const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
       if (entry.isIntersecting) {
         entry.target.classList.add('is-in')
@@ -60,7 +59,6 @@ export default function App() {
         {route.page === 'project' && <Project lang={route.lang} project={route.project} />}
         {route.page === 'notFound' && <NotFound lang={route.lang} />}
       </main>
-      <Footer lang={route.lang} />
     </div>
   )
 }

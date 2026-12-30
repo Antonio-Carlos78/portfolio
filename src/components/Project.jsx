@@ -1,13 +1,13 @@
 import { Link } from 'react-router'
 import { projects, text } from '../content.js'
-import { asset, homePath } from '../routes.js'
+import { homePath } from '../routes.js'
 import { arrow } from '../icons.jsx'
-import { ChatArt } from './ChatArt.jsx'
+import { ProjectMedia, ProjectTags, projectNumber } from './ProjectElements.jsx'
 
 export function Project({ lang, project }) {
   const t = text[lang]
   const p = project[lang]
-  const number = String(projects.indexOf(project) + 1).padStart(2, '0')
+  const number = projectNumber(projects.indexOf(project))
   const links = [
     project.demo && { label: t.demo, href: project.demo },
     project.code && { label: t.code, href: project.code },
@@ -21,7 +21,7 @@ export function Project({ lang, project }) {
           <div className="kicker"><span>{number}</span> / {t.caseStudy}{project.year ? ` · ${project.year}` : ''}</div>
           <h1>{p.name}</h1>
           <p className="case-lead">{p.summary}</p>
-          <div className="tags">{project.stack.split(', ').map((tag) => <span className="tech" key={tag}>{tag}</span>)}</div>
+          <ProjectTags stack={project.stack} />
           {links.length > 0 && (
             <div className="actions">
               {links[0] && <a className="primary specular-button" href={links[0].href} target="_blank" rel="noopener noreferrer">{links[0].label} {arrow}</a>}
@@ -34,9 +34,7 @@ export function Project({ lang, project }) {
       <section className="projects section">
         <div className="wrap">
           <figure className="case-visual">
-            {project.image
-              ? <img src={asset(project.image)} alt={`${t.caseStudy} · ${p.name}`} />
-              : <ChatArt lang={lang} />}
+            <ProjectMedia project={project} lang={lang} caseStudy />
             <span className="project-index">{number}</span>
           </figure>
           <dl className="case-facts">
