@@ -59,10 +59,10 @@ main:focus, section:focus, footer:focus { outline: none; }
   z-index: 1;
   pointer-events: none;
   background: radial-gradient(ellipse at center, #730022, var(--bg) 68%);
-  animation: curtain 1.35s both;
+  animation: curtain 1.65s both;
 }
-.opening { position: relative; z-index: 2; pointer-events: none; animation: arrive 1.35s var(--ease) both; }
-.opening path { stroke: var(--gold); stroke-width: .55; stroke-dasharray: 100; animation: trace .8s ease-out both; }
+.opening { position: relative; z-index: 2; pointer-events: none; animation: arrive 1.65s var(--ease) both; }
+.opening path { stroke: var(--gold); stroke-width: .55; stroke-dasharray: 100; animation: trace 1s ease-out both; }
 @keyframes trace {
   from { stroke-dashoffset: 100; fill-opacity: 0; }
   55% { stroke-dashoffset: 0; fill-opacity: 0; }
