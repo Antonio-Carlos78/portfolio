@@ -6,13 +6,14 @@ import { arrow } from '../icons.jsx'
 import { ProjectMedia, ProjectTags, projectNumber } from './ProjectElements.jsx'
 import { HeroScene } from './HeroScene.jsx'
 
-const techIcons = {
-  'React 19': 'react', TypeScript: 'typescript', HTML5: 'html5', CSS3: 'css',
-  'Tailwind CSS': 'tailwindcss', 'Alpine.js': 'alpinedotjs', Electron: 'electron',
-  'PHP 8.3': 'php', 'Laravel 13': 'laravel', 'Livewire v4': 'livewire',
-  MySQL: 'mysql', PostgreSQL: 'postgresql', SQLite: 'sqlite', Docker: 'docker',
-  Git: 'git', LiveKit: 'livekit', 'Socket.IO': 'socketdotio', n8n: 'n8n',
+const iconAliases = {
+  'React 19': 'react', CSS3: 'css', 'Tailwind CSS': 'tailwindcss', 'Alpine.js': 'alpinedotjs',
+  'PHP 8.3': 'php', 'Laravel 13': 'laravel', 'Livewire v4': 'livewire', 'Socket.IO': 'socketdotio',
 }
+const stacks = Object.values(site.stack).map((group) => group.map((name) => ({
+  name,
+  icon: asset(`media/tech/${iconAliases[name] ?? name.toLowerCase()}.svg`),
+})))
 
 function updateProjectGlow(event) {
   if (event.pointerType !== 'mouse') return
@@ -21,22 +22,37 @@ function updateProjectGlow(event) {
   event.currentTarget.style.setProperty('--pointer-y', `${event.clientY - rect.top}px`)
 }
 
-export function Home({ lang }) {
-  const hero = useRef(null)
-  const [showBackToTop, setShowBackToTop] = useState(false)
-  const t = text[lang]
-  const home = homePath(lang)
-  const stacks = [site.stack.front, site.stack.back, site.stack.infra]
+function BackToTop({ hero, home, label }) {
+  const [visible, setVisible] = useState(false)
 
   useEffect(() => {
     const element = hero.current
     if (!element || !('IntersectionObserver' in window)) return
     const observer = new IntersectionObserver(([entry]) => {
-      setShowBackToTop(!entry.isIntersecting)
+      setVisible(!entry.isIntersecting)
     })
     observer.observe(element)
     return () => observer.disconnect()
-  }, [])
+  }, [hero])
+
+  return (
+    <Link
+      className={`back-to-top${visible ? ' is-visible' : ''}`}
+      to={`${home}#inicio`}
+      onClick={() => hero.current?.scrollIntoView()}
+      aria-label={label}
+      title={label}
+      tabIndex={visible ? 0 : -1}
+    >
+      <span aria-hidden="true">↑</span>
+    </Link>
+  )
+}
+
+export function Home({ lang }) {
+  const hero = useRef(null)
+  const t = text[lang]
+  const home = homePath(lang)
 
   return (
     <>
@@ -44,7 +60,7 @@ export function Home({ lang }) {
         <HeroScene />
         <div className="hero-grid wrap">
           <div className="hero-copy">
-            <div className="eyebrow"><span className="dash" /><span>{t.role}</span></div>
+            <div className="eyebrow">{t.role}</div>
             <h1><span>{t.headline[0]}</span><em>{t.headline[1]}</em></h1>
             <p>{t.lead}</p>
             <div className="actions">
@@ -52,11 +68,10 @@ export function Home({ lang }) {
               <Link className="secondary" to={`${home}#contato`}>{t.talk}</Link>
             </div>
           </div>
-          <div className="hero-art" aria-hidden="true" />
         </div>
       </section>
 
-      <section className="projects section" id="projetos" aria-labelledby="ref-projects">
+      <section className="projects section" id="projetos" aria-label={t.work}>
         <div className="wrap">
           <div className="project-grid">
             {projects.map((project, index) => (
@@ -65,10 +80,7 @@ export function Home({ lang }) {
                 key={project.slug}
                 onPointerMove={updateProjectGlow}
               >
-                <div className="project-image">
-                  <ProjectMedia project={project} lang={lang} />
-                  <span className="project-index">{projectNumber(index)}</span>
-                </div>
+                <ProjectMedia project={project} lang={lang} number={projectNumber(index)} />
                 <div className="project-body">
                   <h3>{project[lang].name}</h3>
                   <p>{project[lang].summary}</p>
@@ -94,9 +106,9 @@ export function Home({ lang }) {
                 <div className="skill-group" key={t.stack[index]}>
                   <h3 className="stack-heading">{t.stack[index]}</h3>
                   <ul className="skill-list">
-                    {group.map((name) => (
+                    {group.map(({ name, icon }) => (
                       <li className="skill-icon" tabIndex={0} data-name={name} key={name}>
-                        <img src={asset(`media/tech/${techIcons[name]}.svg`)} width="28" height="28" alt="" loading="lazy" />
+                        <img src={icon} width="28" height="28" alt="" loading="lazy" />
                         <span className="sr-only">{name}</span>
                       </li>
                     ))}
@@ -109,7 +121,7 @@ export function Home({ lang }) {
               {projects.map((project) => (
                 <Link key={project.slug} to={projectPath(lang, project.slug)}>
                   <span>{project[lang].name}</span>
-                  <small>{project.stack.split(', ').slice(0, 2).join(' · ')}</small>
+                  <small>{project.stack.slice(0, 2).join(' · ')}</small>
                 </Link>
               ))}
             </div>
@@ -136,7 +148,7 @@ export function Home({ lang }) {
           </div>
         </div>
       </section>
-      <Link className={`back-to-top${showBackToTop ? ' is-visible' : ''}`} to={`${home}#inicio`} onClick={() => hero.current?.scrollIntoView()} aria-label={t.backToTop} title={t.backToTop} tabIndex={showBackToTop ? 0 : -1}><span aria-hidden="true">↑</span></Link>
+      <BackToTop hero={hero} home={home} label={t.backToTop} />
     </>
   )
 }

@@ -1,12 +1,12 @@
 import { useEffect, useRef } from 'react'
 import { mark } from '../monogram.js'
 
-export function Monogram({ intro = true }) {
+export function Monogram() {
   const logo = useRef(null)
   const started = useRef(false)
 
   useEffect(() => {
-    if (!intro) return
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const svg = logo.current
     if (started.current && !svg.classList.contains('opening')) return
 
@@ -33,7 +33,7 @@ export function Monogram({ intro = true }) {
       window.addEventListener(event, finish, { signal: controller.signal })
     }
     return () => controller.abort()
-  }, [intro])
+  }, [])
 
   return (
     <svg ref={logo} className="monogram mark" width="52" height="26" viewBox="0 0 60 26" aria-hidden="true">

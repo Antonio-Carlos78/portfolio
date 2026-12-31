@@ -24,7 +24,7 @@ export const projects = [
   {
     slug: 'voxly',
     year: '2026',
-    stack: 'React 19, TypeScript, Laravel 13, LiveKit, Socket.IO, Electron',
+    stack: ['React 19', 'TypeScript', 'Laravel 13', 'LiveKit', 'Socket.IO', 'Electron'],
     image: 'media/voxly.webp',
     demo: 'https://voxly.com.br/',
     code: 'https://github.com/MalloneSantos/voxly',
@@ -50,7 +50,7 @@ export const projects = [
   {
     slug: 'desktop-robot',
     year: '2026',
-    stack: 'Rust, Win32, tiny-skia, font8x8, Raw Input',
+    stack: ['Rust', 'Win32', 'tiny-skia', 'font8x8', 'Raw Input'],
     image: 'media/desktop-robot.webp',
     demo: '',
     code: '',
@@ -76,7 +76,7 @@ export const projects = [
   {
     slug: 'sistema-de-agendamento-para-terapia',
     image: 'media/sistema-de-agendamento-para-terapia.webp',
-    stack: 'Laravel 13, MySQL, Blade',
+    stack: ['Laravel 13', 'MySQL', 'Blade'],
     demo: '',
     code: '',
     pt: {
@@ -101,7 +101,7 @@ export const projects = [
   {
     slug: 'chatbot-imobiliario-n8n',
     image: '',
-    stack: 'n8n, Webhooks, APIs, WhatsApp',
+    stack: ['n8n', 'Webhooks', 'APIs', 'WhatsApp'],
     demo: '',
     code: '',
     pt: {

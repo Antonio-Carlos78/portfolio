@@ -4,17 +4,17 @@ import { asset } from '../routes.js'
 const name = 'TONY DEV'
 const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'
 
-function HeroName() {
+function HeroName({ active }) {
   const [label, setLabel] = useState(name)
-  const [scrambling, setScrambling] = useState(false)
 
   useEffect(() => {
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    let cycle
+    if (!active) {
+      setLabel(name)
+      return
+    }
     let frame
-    const scramble = () => {
+    const cycle = window.setInterval(() => {
       let step = 0
-      setScrambling(true)
       frame = window.setInterval(() => {
         step += 1
         const revealed = Math.floor(step / 2)
@@ -23,101 +23,118 @@ function HeroName() {
             ? character
             : glyphs[Math.floor(Math.random() * glyphs.length)]
         )).join(''))
-        if (revealed >= name.length) {
-          window.clearInterval(frame)
-          frame = undefined
-          setScrambling(false)
-        }
+        if (revealed >= name.length) window.clearInterval(frame)
       }, 45)
-    }
-    const updateMotion = () => {
-      window.clearInterval(cycle)
-      window.clearInterval(frame)
-      setLabel(name)
-      setScrambling(false)
-      if (!motion.matches) cycle = window.setInterval(scramble, 5000)
-    }
-    updateMotion()
-    motion.addEventListener('change', updateMotion)
+    }, 5000)
     return () => {
-      motion.removeEventListener('change', updateMotion)
       window.clearInterval(cycle)
       window.clearInterval(frame)
     }
-  }, [])
+  }, [active])
 
   return (
-    <span className={`hero-scene-label${scrambling ? ' is-scrambling' : ''}`}>
+    <span className={`hero-scene-label${label !== name ? ' is-scrambling' : ''}`}>
       <span>{label.slice(0, 4)}</span> <small>{label.slice(5)}</small>
     </span>
   )
 }
 
-export function HeroScene() {
-  const sceneRef = useRef(null)
-  const videoRef = useRef(null)
+function useSceneActive(sceneRef) {
+  const [active, setActive] = useState(false)
 
   useEffect(() => {
-    const video = videoRef.current
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    let inView = false
-    const updatePlayback = () => {
-      if (motion.matches || !inView) video.pause()
-      else void video.play().catch(() => {})
-    }
-    const observer = new IntersectionObserver(([entry]) => {
+    let inView = !window.IntersectionObserver
+    const update = () => setActive(inView && !motion.matches && !document.hidden)
+    const observer = window.IntersectionObserver && new IntersectionObserver(([entry]) => {
       inView = entry.isIntersecting
-      updatePlayback()
+      update()
     })
-    observer.observe(sceneRef.current)
-    motion.addEventListener('change', updatePlayback)
+    observer?.observe(sceneRef.current)
+    motion.addEventListener('change', update)
+    document.addEventListener('visibilitychange', update)
+    update()
     return () => {
-      observer.disconnect()
-      motion.removeEventListener('change', updatePlayback)
-      video.pause()
+      observer?.disconnect()
+      motion.removeEventListener('change', update)
+      document.removeEventListener('visibilitychange', update)
     }
-  }, [])
+  }, [sceneRef])
+  return active
+}
 
+function usePointerMotion(sceneRef, active) {
   useEffect(() => {
+    if (!active) return
     const hero = sceneRef.current.parentElement
-    const layers = sceneRef.current.querySelectorAll('[data-depth]')
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    let pointerX = 0
-    let pointerY = 0
+    const sceneFrame = sceneRef.current.querySelector('.hero-scene-frame')
+    const layers = Array.from(sceneFrame.querySelectorAll('[data-depth], [data-repel]'))
+    let pointer = null
     let frame = 0
     const paint = () => {
       frame = 0
-      layers.forEach((layer) => {
-        const depth = Number(layer.dataset.depth)
-        layer.style.setProperty('--pointer-x', `${Math.round(pointerX * depth)}px`)
-        layer.style.setProperty('--pointer-y', `${Math.round(pointerY * depth)}px`)
+      const bounds = hero.getBoundingClientRect()
+      const origin = sceneFrame.getBoundingClientRect()
+      // Leia todas as posições antes de atualizar os estilos das camadas.
+      const offsets = layers.map((layer) => {
+        let x = 0
+        let y = 0
+        if (pointer && layer.dataset.repel) {
+          // O centro em repouso evita que o movimento altere a própria força.
+          const dx = origin.left + layer.offsetLeft + layer.offsetWidth / 2 - pointer.x
+          const dy = origin.top + layer.offsetTop + layer.offsetHeight / 2 - pointer.y
+          const distance = Math.hypot(dx, dy)
+          const radius = layer.offsetWidth * .65 + 80
+          const proximity = Math.max(0, 1 - (distance / radius) ** 2)
+          const force = Number(layer.dataset.repel) * proximity ** 2 / Math.hypot(distance, 32)
+          x = dx * force
+          y = dy * force
+        } else if (pointer) {
+          const depth = Number(layer.dataset.depth)
+          x = ((pointer.x - bounds.left) / bounds.width * 2 - 1) * depth
+          y = ((pointer.y - bounds.top) / bounds.height * 2 - 1) * depth
+        }
+        return `translate(${x.toFixed(2)}px,${y.toFixed(2)}px)`
+      })
+      layers.forEach((layer, index) => {
+        layer.style.transform = offsets[index]
       })
     }
     const schedule = () => {
       if (!frame) frame = window.requestAnimationFrame(paint)
     }
     const reset = () => {
-      pointerX = 0
-      pointerY = 0
+      pointer = null
       schedule()
     }
     const move = (event) => {
-      if (event.pointerType !== 'mouse' || motion.matches) return
-      const bounds = hero.getBoundingClientRect()
-      pointerX = ((event.clientX - bounds.left) / bounds.width) * 2 - 1
-      pointerY = ((event.clientY - bounds.top) / bounds.height) * 2 - 1
+      if (event.pointerType !== 'mouse') return
+      pointer = { x: event.clientX, y: event.clientY }
       schedule()
     }
     hero.addEventListener('pointermove', move)
     hero.addEventListener('pointerleave', reset)
-    motion.addEventListener('change', reset)
     return () => {
       hero.removeEventListener('pointermove', move)
       hero.removeEventListener('pointerleave', reset)
-      motion.removeEventListener('change', reset)
       window.cancelAnimationFrame(frame)
+      layers.forEach((layer) => layer.style.removeProperty('transform'))
     }
-  }, [])
+  }, [sceneRef, active])
+}
+
+export function HeroScene() {
+  const sceneRef = useRef(null)
+  const videoRef = useRef(null)
+  const active = useSceneActive(sceneRef)
+  usePointerMotion(sceneRef, active)
+
+  useEffect(() => {
+    if (!active) return
+    const video = videoRef.current
+    void video.play().catch(() => {})
+    return () => video.pause()
+  }, [active])
 
   return (
     <div className="hero-scene" aria-hidden="true" ref={sceneRef}>
@@ -127,13 +144,13 @@ export function HeroScene() {
         </filter>
       </svg>
       <div className="hero-scene-frame">
-        <img className="hero-layer hero-layer--back" data-depth="-3" src={asset('media/Back.png')} width="819" height="440" alt="" decoding="async" />
-        <video className="hero-layer hero-layer--coding" data-depth="4" ref={videoRef} muted loop playsInline preload="none">
+        <img className="hero-layer hero-layer--back" data-repel="10" src={asset('media/Back.webp')} width="1570" height="919" alt="" decoding="async" />
+        <video className="hero-layer hero-layer--coding" data-repel="13" ref={videoRef} muted loop playsInline preload="none">
           <source src={asset('media/Codding.mp4')} type="video/mp4" />
         </video>
-        <HeroName />
-        <img className="hero-layer hero-layer--tony" data-depth="2" src={asset('media/Tony.png')} width="1100" height="1335" alt="" decoding="async" fetchPriority="high" />
-        <img className="hero-layer hero-layer--front" data-depth="5" src={asset('media/Front.png')} width="598" height="307" alt="" decoding="async" />
+        <HeroName active={active} />
+        <img className="hero-layer hero-layer--tony" data-depth="2" src={asset('media/Tony.webp')} width="1100" height="1335" alt="" decoding="async" fetchPriority="high" />
+        <img className="hero-layer hero-layer--front" data-repel="16" src={asset('media/Front.webp')} width="1751" height="898" alt="" decoding="async" />
       </div>
     </div>
   )

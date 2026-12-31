@@ -24,7 +24,7 @@ export function Project({ lang, project }) {
           <ProjectTags stack={project.stack} />
           {links.length > 0 && (
             <div className="actions">
-              {links[0] && <a className="primary specular-button" href={links[0].href} target="_blank" rel="noopener noreferrer">{links[0].label} {arrow}</a>}
+              <a className="primary specular-button" href={links[0].href} target="_blank" rel="noopener noreferrer">{links[0].label} {arrow}</a>
               {links[1] && <a className="secondary" href={links[1].href} target="_blank" rel="noopener noreferrer">{links[1].label} ↗</a>}
             </div>
           )}
@@ -33,10 +33,7 @@ export function Project({ lang, project }) {
 
       <section className="projects section">
         <div className="wrap">
-          <figure className="case-visual">
-            <ProjectMedia project={project} lang={lang} caseStudy />
-            <span className="project-index">{number}</span>
-          </figure>
+          <ProjectMedia project={project} lang={lang} number={number} caseStudy />
           <dl className="case-facts">
             <div><dt>{t.contribution}</dt><dd>{p.role}</dd></div>
             <div>
@@ -57,7 +54,7 @@ export function Project({ lang, project }) {
             ].map(([title, content], index) => (
               <section className="case-section" key={title}>
                 <div>
-                  <div className="kicker"><span>{String(index + 1).padStart(2, '0')}</span> / CASE</div>
+                  <div className="kicker"><span>{projectNumber(index)}</span> / CASE</div>
                   <h2>{title}</h2>
                 </div>
                 <div>
