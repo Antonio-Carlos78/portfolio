@@ -2,9 +2,8 @@ import { text } from '../content.js'
 import { asset } from '../routes.js'
 import { ChatArt } from './ChatArt.jsx'
 
-export const projectNumber = (index) => String(index + 1).padStart(2, '0')
 
-export function ProjectMedia({ project, lang, number, caseStudy = false }) {
+export function ProjectMedia({ project, lang, caseStudy = false }) {
   const Container = caseStudy ? 'figure' : 'div'
   const name = project[lang].name
   return (
@@ -16,7 +15,6 @@ export function ProjectMedia({ project, lang, number, caseStudy = false }) {
           alt={caseStudy ? `${text[lang].caseStudy} · ${name}` : name}
         />
       ) : <ChatArt lang={lang} />}
-      <span className="project-index">{number}</span>
     </Container>
   )
 }

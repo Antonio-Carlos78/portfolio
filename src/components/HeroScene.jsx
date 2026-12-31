@@ -33,7 +33,7 @@ function HeroName({ active }) {
   }, [active])
 
   return (
-    <span className={`hero-scene-label${label !== name ? ' is-scrambling' : ''}`}>
+    <span className="hero-scene-label is-scrambling">
       <span>{label.slice(0, 4)}</span> <small>{label.slice(5)}</small>
     </span>
   )

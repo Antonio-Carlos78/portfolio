@@ -2,12 +2,11 @@ import { Link } from 'react-router'
 import { projects, text } from '../content.js'
 import { homePath } from '../routes.js'
 import { arrow } from '../icons.jsx'
-import { ProjectMedia, ProjectTags, projectNumber } from './ProjectElements.jsx'
+import { ProjectMedia, ProjectTags } from './ProjectElements.jsx'
 
 export function Project({ lang, project }) {
   const t = text[lang]
   const p = project[lang]
-  const number = projectNumber(projects.indexOf(project))
   const links = [
     project.demo && { label: t.demo, href: project.demo },
     project.code && { label: t.code, href: project.code },
@@ -33,7 +32,7 @@ export function Project({ lang, project }) {
 
       <section className="projects section">
         <div className="wrap">
-          <ProjectMedia project={project} lang={lang} number={number} caseStudy />
+          <ProjectMedia project={project} lang={lang} caseStudy />
           <dl className="case-facts">
             <div><dt>{t.contribution}</dt><dd>{p.role}</dd></div>
             <div>

@@ -45,7 +45,7 @@ main:focus{outline:none}
 .language:hover{background:#101012a8;border-color:#fff;color:#fff}
 
 /* Botões */
-.eyebrow,.kicker,.project-index,.tech,.stack-heading{font-family:Consolas,"Courier New",monospace}
+.eyebrow,.kicker,.tech,.stack-heading{font-family:Consolas,"Courier New",monospace}
 .primary{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:18px;padding:15px 20px;background:#111114;color:#fff;border:1px solid #ffffff38;border-radius:5px;font-size:15px;font-weight:650;line-height:1.2;transition:background .25s,transform .25s,border-color .25s}
 .primary:hover{background:#242126;border-color:#fff9;transform:translateY(-2px);color:#fff}
 .primary:active{transform:translateY(0)}
@@ -63,7 +63,7 @@ main:focus{outline:none}
 .hero-scene-frame{position:absolute;z-index:1;left:50%;top:calc(50% + 32px);width:max(100cqw,177.7778cqh);height:max(100cqh,56.25cqw);transform:translate(-50%,-50%)}
 .hero-scene-label{position:absolute;z-index:3;left:71.3%;top:48.4%;display:flex;align-items:baseline;gap:.2em;color:#fff1f1;font-size:clamp(16px,1.5vw,24px);font-weight:600;letter-spacing:.02em;white-space:nowrap}
 .hero-scene-label small{color:#ff8297;font-size:.45em;font-weight:700;letter-spacing:.18em}
-.hero-scene-label.is-scrambling{animation:hero-name-glitch .72s steps(1,end) both}
+.hero-scene-label.is-scrambling{animation:hero-name-glitch .72s steps(1,end) infinite}
 .hero-layer{position:absolute;display:block;width:auto;max-width:none;height:auto;user-select:none;pointer-events:none;transition:transform .65s ease-out}
 .hero-layer--back,.hero-layer--coding{filter:url(#hero-black-key)}
 .hero-layer[data-repel]{transition-duration:.22s}
@@ -93,21 +93,38 @@ h1 em{font-style:normal}
 
 /* Seções */
 .section{padding:clamp(54px,7vw,100px) 0}
-.projects{background:#19171b}
+.projects{background:#19171b;position:relative;overflow:hidden;isolation:isolate}
+.projects::before{content:"";position:absolute;inset:-8%;background:radial-gradient(ellipse 45% 55% at 50% 48%,#ff405840 0%,#c0183038 28%,#0000 68%);filter:blur(48px);pointer-events:none;z-index:0}
+.projects::after{content:"";position:absolute;top:50%;left:50%;width:min(520px,46vw);aspect-ratio:1;transform:translate(-50%,-52%);background:radial-gradient(circle,#fff6ee22 0%,#ff6a7a18 18%,#ff2f4a10 34%,#0000 72%);filter:blur(18px);pointer-events:none;z-index:0}
+.projects>.wrap{position:relative;z-index:1}
+.projects-title{text-align:center;margin:0 0 28px}
 .kicker,.stack-heading{font-size:11px;letter-spacing:1.4px;font-weight:700;color:#aaa0a4}
 .kicker span{color:#ff5365}
 h2{font-size:clamp(43px,6vw,88px);font-weight:750;letter-spacing:-.055em;line-height:1.02;margin:10px 0 0}
 
 /* Grade de projetos */
-.project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-.project{position:relative;isolation:isolate;display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:var(--panel);transition:border-color .3s,transform .3s var(--ease)}
-.project:hover{border-color:#e1394b;transform:translateY(-3px)}
+.project-carousel{display:block}
+.project-grid{position:relative;height:clamp(430px,40vw,560px);perspective:1200px;overflow:hidden;touch-action:pan-y;--drag-x:0px;--drag-r:0deg;--drag-s:0;cursor:grab;user-select:none}
+.project-grid:active{cursor:grabbing}
+.project-grid img{pointer-events:none;-webkit-user-drag:none}
+.project-grid.is-dragging .project{transition:transform .12s ease-out,opacity .25s ease,filter .25s ease,border-color .3s,box-shadow .35s ease}
+.project{position:absolute;top:8px;left:50%;width:min(520px,68%);height:calc(100% - 16px);margin-left:max(-260px,-34%);isolation:isolate;display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:var(--panel);transform-style:preserve-3d;transition:transform .55s cubic-bezier(.22,.8,.2,1),opacity .45s ease,filter .45s ease,border-color .3s,box-shadow .35s ease;will-change:transform}
+.project.is-active{border-color:#e1394b;box-shadow:0 0 0 1px #ff5a6a33,0 24px 60px #00000066,0 0 90px #ff2f4a22}
+.project:not(.is-active){cursor:pointer}
+.project:not(.is-active):hover{border-color:#7a3a45}
 .project:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(300px circle at var(--pointer-x,50%) var(--pointer-y,0%),#ff344816,transparent 65%);opacity:0;transition:opacity .3s}
-.project:hover:after{opacity:1}
+.project.is-active:hover:after{opacity:1}
 .project-image{position:relative;aspect-ratio:1.85;overflow:hidden;background:#27151a}
 .project-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .55s var(--ease)}
-.project:hover .project-image img{transform:scale(1.035)}
-.project-index{position:absolute;left:12px;top:12px;background:#101012e8;color:#fff;border:1px solid #ffffff40;border-radius:3px;font-size:12px;padding:6px 9px}
+.project.is-active:hover .project-image img{transform:scale(1.035)}
+.project-nav{width:46px;height:46px;border:1px solid #ffffff2a;border-radius:999px;background:#1f1d22;color:#fff;font-size:28px;line-height:1;display:grid;place-items:center;cursor:pointer;transition:border-color .25s,background .25s,transform .25s}
+.project-nav:hover{border-color:#e1394b;background:#2a1a1f;transform:scale(1.04)}
+.project-nav:focus-visible,.project-dot:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.project-dots{display:flex;justify-content:center;gap:10px;margin-top:18px}
+.project-dot{width:10px;height:10px;padding:0;border:0;border-radius:999px;background:#5a4a50;cursor:pointer;transition:transform .25s,background .25s,width .25s}
+.project-dot:hover{background:#b06a76}
+.project-dot.is-active{width:28px;background:#e1394b}
+
 .project-body{padding:22px 24px 25px;display:flex;flex:1;flex-direction:column;align-items:start;min-width:0}
 .project h3,.case-section h2{font-size:clamp(24px,2.6vw,36px);line-height:1.1;letter-spacing:-.04em;margin:0;font-weight:700}
 .project p{font-size:16px;line-height:1.5;color:var(--muted);margin:10px 0 16px}
@@ -122,27 +139,64 @@ h2{font-size:clamp(43px,6vw,88px);font-weight:750;letter-spacing:-.055em;line-he
 .bubble.reply{margin-left:auto;background:#ffd0d4}
 
 /* Sobre */
-.about{display:grid;align-items:center;min-height:100svh;background:#19171b;border-top:1px solid #342a2d}
-.about-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,7vw,100px);align-items:start}
-.about-copy,.about-content{min-width:0}
-.location{margin-top:18px;color:var(--muted);font-size:15px}
-.bio{max-width:60ch;margin-top:32px;font-size:clamp(17px,1.4vw,19px);line-height:1.65;color:var(--muted);text-wrap:pretty}
-.about-skills{display:grid;gap:24px}
-.about-block-title{margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#fff}
-.skill-group{min-width:0;border-top:1px solid #494047;padding-top:18px}
-.stack-heading{margin:0 0 14px;text-transform:uppercase}
+.about{display:grid;align-items:center;min-height:100svh;background:#19171b}
+.about-copy{max-width:860px;margin:0 auto;text-align:center}
+.about-copy h2{text-align:center}
+.location{margin-top:18px;color:var(--muted);font-size:15px;display:inline-flex;align-items:center;gap:8px}
+.location-icon{width:16px;height:16px;flex:none;color:#ff6473}
+.bio{max-width:62ch;margin:32px auto 0;font-size:clamp(17px,1.4vw,19px);line-height:1.65;color:var(--muted);text-wrap:pretty}
+.about-content{margin-top:48px}
+
+/* Tech board / PCB */
+.tech-board{position:relative;display:grid;gap:18px;width:min(100%,1040px);margin-inline:auto;padding:clamp(18px,2.5vw,28px) 0 0}
+.tech-board-head{text-align:center;position:relative;z-index:2;margin-bottom:6px}
+.tech-board-kicker{margin:0 0 10px;font:700 11px/1 Consolas,"Courier New",monospace;letter-spacing:2px;text-transform:uppercase;color:#8f8588}
+.about-block-title{margin:0;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#fff;text-align:center}
+.tech-board-title{font-size:clamp(18px,2.2vw,28px);letter-spacing:4px}
+.tech-board-sub{margin:10px 0 0;color:#9a9093;font-size:13px;letter-spacing:.3px}
+
+.tech-circuit{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
+.pcb-monogram path{fill:#ffe8ec;stroke:#ff7084;stroke-width:.7;paint-order:stroke;filter:drop-shadow(0 0 6px #ff61759c);animation:pcb-monogram-breathe 4.8s ease-in-out infinite}
+.pcb-trace{fill:none;stroke-linecap:square;stroke-linejoin:miter}
+.pcb-trace--base{stroke:#874253;stroke-width:1.6;opacity:.8;transition:stroke .25s,opacity .25s}
+.pcb-trace--pulse{stroke:url(#pcbPulse);stroke-width:2.4;stroke-dasharray:14 86;stroke-dashoffset:100;animation:pcb-flow 4.6s linear infinite;opacity:.8}
+.pcb-trace--item-base{stroke:#713747;stroke-width:1.3;opacity:.7;transition:stroke .25s,opacity .25s}
+.pcb-trace--item-pulse{stroke:url(#pcbPulse);stroke-width:1.9;stroke-dasharray:11 89;stroke-dashoffset:100;animation:pcb-flow 4s linear infinite;opacity:.65}
+.pcb-via{fill:#20171c;stroke:#b25769;stroke-width:1.2}
+.pcb-via--glow{fill:#ff9ba9;stroke:none;opacity:.25;filter:url(#pcbGlow);transition:opacity .25s}
+.pcb-group.is-active .pcb-trace--base,.pcb-item.is-active .pcb-trace--item-base,.pcb-item.is-group-active .pcb-trace--item-base{stroke:#ed7185;opacity:1}
+.pcb-group.is-active .pcb-trace--pulse,.pcb-item.is-active .pcb-trace--item-pulse,.pcb-item.is-group-active .pcb-trace--item-pulse{opacity:1;animation-duration:2.4s}
+.pcb-item.is-active .pcb-via--glow,.pcb-item.is-group-active .pcb-via--glow{opacity:.95}
+
+.stack-columns{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"front data" "back infra";gap:28px clamp(72px,6vw,96px);align-items:start;padding-top:30px}
+.skill-group{min-width:0;position:relative}
+.skill-group[data-group="front"]{grid-area:front}
+.skill-group[data-group="data"]{grid-area:data;justify-self:end;width:100%;max-width:520px}
+.skill-group[data-group="infra"]{grid-area:infra;justify-self:end;width:100%;max-width:520px}
+.skill-group[data-group="back"]{grid-area:back;max-width:620px}
+.stack-group-head{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.stack-heading{margin:0;text-transform:uppercase}
 .skill-list{display:flex;flex-wrap:wrap;gap:10px}
-.skill-icon{position:relative;display:grid;place-items:center;width:54px;height:54px;border:1px solid #4b4349;border-radius:8px;background:#242126;cursor:help;transition:transform .2s var(--ease),border-color .2s,background .2s}
-.skill-icon:hover,.skill-icon:focus-visible{z-index:2;transform:translateY(-2px);border-color:#ff6473;background:#302126}
+.stack-group--right{text-align:right}
+.stack-group--right .stack-group-head{justify-content:flex-end}
+.stack-group--right .skill-list{justify-content:flex-end}
+.stack-group--right .skill-icon::after{left:auto;right:0;transform:translate(0,4px)}
+.stack-group--right .skill-icon:hover::after,.stack-group--right .skill-icon:focus-visible::after{transform:translate(0,0)}
+.skill-icon{position:relative;display:grid;place-items:center;width:54px;height:54px;cursor:help;transition:transform .2s var(--ease)}
+.skill-icon::before{content:"";position:absolute;inset:13px;border-radius:50%;background:#19171b;pointer-events:none}
+.skill-icon:hover,.skill-icon:focus-visible{z-index:2;transform:translateY(-2px)}
 .skill-icon:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.skill-icon img{display:block;width:28px;height:28px;object-fit:contain;filter:invert(1);opacity:.86}
+.skill-icon img{position:relative;display:block;width:28px;height:28px;object-fit:contain;filter:invert(1);opacity:.86}
 .skill-icon:hover img,.skill-icon:focus-visible img{opacity:1}
 .skill-icon::after{content:attr(data-name);position:absolute;bottom:calc(100% + 9px);left:50%;z-index:3;transform:translate(-50%,4px);padding:7px 10px;border:1px solid #66515a;border-radius:5px;background:#101012;color:#fff;font:600 12px/1.2 Funnel,Arial,sans-serif;white-space:nowrap;box-shadow:0 8px 24px #0007;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s,transform .15s,visibility .15s}
 .skill-icon:hover::after,.skill-icon:focus-visible::after{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
 .about-projects{margin-top:32px;border-top:1px solid #494047;padding-top:18px}
 .about-projects a{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #494047;font-size:15px;text-decoration:underline;text-underline-offset:3px}
 .about-projects a:hover{color:#ff6473}
 .about-projects small{color:var(--muted);font-size:12px;text-align:right;text-decoration:none}
+@keyframes pcb-flow{to{stroke-dashoffset:0}}
+@keyframes pcb-monogram-breathe{50%{opacity:.78}}
 
 /* Estudo de caso */
 .case-hero{padding-block:clamp(76px,6vw,110px) clamp(48px,6vw,90px);background:radial-gradient(circle at 84% 10%,#b31536,transparent 48%),linear-gradient(125deg,#160d12,#3c0e1c 57%,#760c29)}
@@ -229,7 +283,13 @@ h2{font-size:clamp(43px,6vw,88px);font-weight:750;letter-spacing:-.055em;line-he
   .actions{margin-top:19px;gap:15px}
   .primary{padding:13px 15px;font-size:14px;gap:12px}
   .section{padding:40px 0}
-  .project-grid,.about-grid,.case-facts,.case-section{grid-template-columns:minmax(0,1fr);gap:16px}
+  .case-facts,.case-section{grid-template-columns:minmax(0,1fr);gap:16px}
+  .stack-columns{grid-template-columns:minmax(0,1fr);grid-template-areas:"front" "data" "back" "infra";gap:24px}
+  .skill-group[data-group="back"]{margin-top:28px}
+  .stack-group--right{text-align:left}
+  .stack-group--right .skill-list{justify-content:flex-start}
+  .project-grid{height:430px}
+  .project{width:min(86vw,420px);margin-left:min(-43vw,-210px)}
   .project-body{padding:17px}
   .bio{font-size:17px}
   .contact h2{font-size:clamp(44px,11vw,72px)}
@@ -253,4 +313,7 @@ h2{font-size:clamp(43px,6vw,88px);font-weight:750;letter-spacing:-.055em;line-he
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .nav:has(.opening)::before{display:none}
   .reveal{opacity:1;transform:none}
+  .pcb-monogram path{animation:none}
+  .pcb-trace--pulse,.pcb-trace--item-pulse{animation:none;stroke-dasharray:none;stroke-dashoffset:0;opacity:.4}
+  .pcb-via--glow{opacity:.35}
 }
