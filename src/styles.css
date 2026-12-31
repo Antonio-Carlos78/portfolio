@@ -57,8 +57,8 @@ main:focus{outline:none}
 
 /* Hero */
 .hero,.case-hero{position:relative;isolation:isolate;overflow:hidden;padding-top:60px;background:radial-gradient(ellipse at 55% 45%,#7c0416 0%,#540410 62%,#26050b 100%)}
-.hero{background:#580411}
-.hero-scene{position:absolute;inset:0;z-index:-2;overflow:hidden;pointer-events:none;container-type:size;background:linear-gradient(90deg,#580411 0%,#780315 50%,#580411 100%)}
+.hero{background:#360912}
+.hero-scene{position:absolute;inset:0;z-index:-2;overflow:hidden;pointer-events:none;container-type:size;background:linear-gradient(90deg,#360912 0%,#4a0d1a 50%,#360912 100%)}
 .hero-scene::before{content:"";position:absolute;inset:0;background:url('/media/grain.svg') repeat;opacity:.7;mix-blend-mode:overlay;mask-image:linear-gradient(90deg,#000c,#000 50%,#000c)}
 .hero-scene-frame{position:absolute;z-index:1;left:50%;top:calc(50% + 32px);width:max(100cqw,177.7778cqh);height:max(100cqh,56.25cqw);transform:translate(-50%,-50%)}
 .hero-scene-label{position:absolute;z-index:3;left:71.3%;top:48.4%;display:flex;align-items:baseline;gap:.2em;color:#fff1f1;font-size:clamp(16px,1.5vw,24px);font-weight:600;letter-spacing:.02em;white-space:nowrap}
@@ -93,7 +93,7 @@ h1 em{font-style:normal}
 
 /* Seções */
 .section{padding:clamp(54px,7vw,100px) 0}
-.projects{background:var(--bg)}
+.projects{background:#19171b}
 .kicker,.stack-heading{font-size:11px;letter-spacing:1.4px;font-weight:700;color:#aaa0a4}
 .kicker span{color:#ff5365}
 h2{font-size:clamp(43px,6vw,88px);font-weight:750;letter-spacing:-.055em;line-height:1.02;margin:10px 0 0}
@@ -128,6 +128,7 @@ h2{font-size:clamp(43px,6vw,88px);font-weight:750;letter-spacing:-.055em;line-he
 .location{margin-top:18px;color:var(--muted);font-size:15px}
 .bio{max-width:60ch;margin-top:32px;font-size:clamp(17px,1.4vw,19px);line-height:1.65;color:var(--muted);text-wrap:pretty}
 .about-skills{display:grid;gap:24px}
+.about-block-title{margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#fff}
 .skill-group{min-width:0;border-top:1px solid #494047;padding-top:18px}
 .stack-heading{margin:0 0 14px;text-transform:uppercase}
 .skill-list{display:flex;flex-wrap:wrap;gap:10px}

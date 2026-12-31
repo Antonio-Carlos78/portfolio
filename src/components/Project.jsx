@@ -18,7 +18,7 @@ export function Project({ lang, project }) {
       <section className="case-hero">
         <div className="wrap">
           <Link className="case-back" to={`${homePath(lang)}#projetos`}>← {t.backToWork}</Link>
-          <div className="kicker"><span>{number}</span> / {t.caseStudy}{project.year ? ` · ${project.year}` : ''}</div>
+          <div className="kicker">{t.caseStudy}{project.year ? ` · ${project.year}` : ''}</div>
           <h1>{p.name}</h1>
           <p className="case-lead">{p.summary}</p>
           <ProjectTags stack={project.stack} />
@@ -54,7 +54,7 @@ export function Project({ lang, project }) {
             ].map(([title, content], index) => (
               <section className="case-section" key={title}>
                 <div>
-                  <div className="kicker"><span>{projectNumber(index)}</span> / CASE</div>
+
                   <h2>{title}</h2>
                 </div>
                 <div>

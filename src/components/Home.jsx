@@ -62,7 +62,6 @@ export function Home({ lang }) {
           <div className="hero-copy">
             <div className="eyebrow">{t.role}</div>
             <h1><span>{t.headline[0]}</span><em>{t.headline[1]}</em></h1>
-            <p>{t.lead}</p>
             <div className="actions">
               <Link className="primary specular-button" to={`${home}#projetos`}>{t.view}{arrow}</Link>
               <Link className="secondary" to={`${home}#contato`}>{t.talk}</Link>
@@ -98,10 +97,13 @@ export function Home({ lang }) {
           <div className="about-copy">
             <h2 id="ref-about">{t.about}</h2>
             <div className="location">⌖ &nbsp; {site.location}</div>
-            <p className="bio">{t.bio}</p>
+            {(Array.isArray(t.bio) ? t.bio : [t.bio]).map((paragraph) => (
+              <p className="bio" key={paragraph}>{paragraph}</p>
+            ))}
           </div>
           <div className="about-content">
             <div className="about-skills">
+              <h3 className="about-block-title">{t.stackTitle}</h3>
               {stacks.map((group, index) => (
                 <div className="skill-group" key={t.stack[index]}>
                   <h3 className="stack-heading">{t.stack[index]}</h3>
