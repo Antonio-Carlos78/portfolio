@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { useLocation } from 'react-router'
 import { text } from './content.js'
 import { parsePath, meta } from './routes.js'
+import { scrollToSection } from './scroll.js'
 import { Header } from './components/Header.jsx'
 import { Home } from './components/Home.jsx'
 import { Project } from './components/Project.jsx'
@@ -24,7 +25,7 @@ export default function App() {
       if (target) {
         target.setAttribute('tabindex', '-1')
         target.focus({ preventScroll: true })
-        target.scrollIntoView()
+        scrollToSection(target)
       } else if (previous.current.page !== `${route.page}:${route.project?.slug}`) {
         window.scrollTo({ top: 0, behavior: 'instant' })
         main.current.focus({ preventScroll: true })
@@ -36,7 +37,7 @@ export default function App() {
   useEffect(() => {
     const el = main.current
     if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return
-    const targets = el.querySelectorAll('.project,.about-grid,.contact .wrap,.case-visual,.case-facts,.case-section')
+    const targets = el.querySelectorAll('.about-grid,.contact .wrap,.case-visual,.case-facts,.case-section')
     const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
       if (entry.isIntersecting) {
         entry.target.classList.add('is-in')

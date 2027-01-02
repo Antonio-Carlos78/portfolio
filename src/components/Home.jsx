@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { projects, site, text } from '../content.js'
-import { asset, homePath, projectPath } from '../routes.js'
-import { arrow } from '../icons.jsx'
+import { asset, homePath } from '../routes.js'
+import { scrollToSection } from '../scroll.js'
+import { arrow, arrowDown, expand, close } from '../icons.jsx'
 import { ProjectMedia, ProjectTags } from './ProjectElements.jsx'
 import { HeroScene } from './HeroScene.jsx'
+import { StorySection } from './StorySection.jsx'
 import { mark } from '../monogram.js'
 
 const iconAliases = {
@@ -198,7 +200,7 @@ function BackToTop({ hero, home, label }) {
     <Link
       className={`back-to-top${visible ? ' is-visible' : ''}`}
       to={`${home}#inicio`}
-      onClick={() => hero.current?.scrollIntoView()}
+      onClick={() => scrollToSection(hero.current)}
       aria-label={label}
       title={label}
       tabIndex={visible ? 0 : -1}
@@ -213,12 +215,70 @@ export function Home({ lang }) {
   const t = text[lang]
   const home = homePath(lang)
   const [activeProject, setActiveProject] = useState(0)
+  const [expandedProject, setExpandedProject] = useState(null)
   const totalProjects = projects.length
   const wrapIndex = (i) => (i % totalProjects + totalProjects) % totalProjects
   const stepProject = (dir) => setActiveProject((i) => wrapIndex(i + dir))
+  const gridRef = useRef(null)
+  const detailsPanelRef = useRef(null)
+  const triggerRefs = useRef({})
+  const lastExpandedSlug = useRef(null)
+  const restoreFocusRef = useRef(false)
   const drag = useRef(null)
+  const suppressClick = useRef(false)
+
+  const closeDetails = (restoreFocus = true) => {
+    restoreFocusRef.current = restoreFocus
+    setExpandedProject(null)
+  }
+  const openDetails = (slug) => {
+    setExpandedProject(slug)
+  }
+  const goToContact = (event, fromDetails = false) => {
+    event.preventDefault()
+    if (fromDetails) closeDetails(false)
+    const target = document.getElementById('contato')
+    if (!target) return
+    target.setAttribute('tabindex', '-1')
+    target.focus({ preventScroll: true })
+    scrollToSection(target)
+    window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#contato`)
+  }
+  const openProjectFromList = (event, index, slug) => {
+    event.preventDefault()
+    setActiveProject(index)
+    openDetails(slug)
+  }
+
+  useEffect(() => {
+    if (!expandedProject) return undefined
+    lastExpandedSlug.current = expandedProject
+    const card = gridRef.current?.querySelector('.project.is-expanded')
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    card?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' })
+    detailsPanelRef.current?.focus({ preventScroll: true })
+
+    const onKeyDown = (event) => {
+      if (event.key !== 'Escape') return
+      event.preventDefault()
+      closeDetails(true)
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [expandedProject])
+
+  useEffect(() => {
+    if (expandedProject || !restoreFocusRef.current) return
+    restoreFocusRef.current = false
+    const slug = lastExpandedSlug.current
+    lastExpandedSlug.current = null
+    if (slug) triggerRefs.current[slug]?.focus({ preventScroll: true })
+  }, [expandedProject])
+
   const onDragStart = (event) => {
+    if (expandedProject || event.target.closest('a, button')) return
     if (event.pointerType === 'mouse' && event.button !== 0) return
+    suppressClick.current = false
     drag.current = { x: event.clientX, id: event.pointerId, moved: false, switched: false }
     event.currentTarget.setPointerCapture(event.pointerId)
     event.currentTarget.classList.add('is-dragging')
@@ -257,20 +317,44 @@ export function Home({ lang }) {
     const dx = event.clientX - d.x
     const { moved, switched } = d
     drag.current = null
+    if (moved && event.type !== 'pointercancel') suppressClick.current = true
     const grid = event.currentTarget
     grid.style.setProperty('--drag-x', '0px')
     grid.style.setProperty('--drag-r', '0deg')
     grid.style.setProperty('--drag-s', '0')
     grid.classList.remove('is-dragging')
     const threshold = grid.offsetWidth * 0.18
-    if (moved && !switched && Math.abs(dx) > threshold) stepProject(dx < 0 ? 1 : -1)
+    if (event.type !== 'pointercancel' && moved && !switched && Math.abs(dx) > threshold) stepProject(dx < 0 ? 1 : -1)
   }
-  const projectStyle = (index) => {
+  const onGridClickCapture = (event) => {
+    if (!suppressClick.current || event.detail === 0) return
+    suppressClick.current = false
+    event.preventDefault()
+    event.stopPropagation()
+  }
+  const projectStyle = (index, isExpanded, hasExpanded) => {
     const raw = ((index - activeProject) % totalProjects + totalProjects) % totalProjects
     const offset = raw > totalProjects / 2 ? raw - totalProjects : raw
     const abs = Math.abs(offset)
+    if (isExpanded) {
+      return {
+        transform: 'translateX(-50%) rotateY(0deg) scale(1)',
+        zIndex: 30,
+        opacity: 1,
+        filter: 'none',
+      }
+    }
+    if (hasExpanded) {
+      return {
+        transform: `translateX(calc(${offset * 78 - 50}% + var(--drag-x, 0px))) rotateY(calc(${offset * -35}deg + var(--drag-r, 0deg))) scale(calc(.82 - var(--drag-s, 0)))`,
+        zIndex: 1,
+        opacity: 0,
+        filter: 'brightness(.45)',
+        pointerEvents: 'none',
+      }
+    }
     return {
-      transform: `translateX(calc(${offset * 52}% + var(--drag-x, 0px))) rotateY(calc(${offset * -35}deg + var(--drag-r, 0deg))) scale(calc(${1 - Math.min(abs, 2) * .16} - var(--drag-s, 0)))`,
+      transform: `translateX(calc(${offset * 52 - 50}% + var(--drag-x, 0px))) rotateY(calc(${offset * -35}deg + var(--drag-r, 0deg))) scale(calc(${1 - Math.min(abs, 2) * .16} - var(--drag-s, 0)))`,
       zIndex: 10 - abs,
       opacity: abs === 0 ? 1 : abs === 1 ? .72 : .35,
       filter: abs === 0 ? 'none' : abs === 1 ? 'brightness(.72) saturate(.75)' : 'brightness(.5) saturate(.5)',
@@ -286,8 +370,7 @@ export function Home({ lang }) {
             <div className="eyebrow">{t.role}</div>
             <h1><span>{t.headline[0]}</span><em>{t.headline[1]}</em></h1>
             <div className="actions">
-              <Link className="primary specular-button" to={`${home}#projetos`}>{t.view}{arrow}</Link>
-              <Link className="secondary" to={`${home}#contato`}>{t.talk}</Link>
+              <Link className="primary specular-button" to={`${home}#contato`}>{t.talk}{arrow}</Link>
             </div>
           </div>
         </div>
@@ -297,41 +380,157 @@ export function Home({ lang }) {
         <div className="wrap">
           <h2 className="projects-title">{t.work}</h2>
           <div className="project-carousel">
-            <div className="project-grid" onPointerDown={onDragStart} onPointerMove={onDragMove} onPointerUp={onDragEnd} onPointerCancel={onDragEnd}>
+            <div
+              ref={gridRef}
+              className={`project-grid${expandedProject ? ' is-expanded' : ''}`}
+              onPointerDown={onDragStart}
+              onPointerMove={onDragMove}
+              onPointerUp={onDragEnd}
+              onPointerCancel={onDragEnd}
+              onClickCapture={onGridClickCapture}
+              onClick={(event) => { if (expandedProject && event.target === event.currentTarget) closeDetails(true) }}
+            >
               {projects.map((project, index) => {
                 const active = index === activeProject
+                const isExpanded = expandedProject === project.slug
+                const p = project[lang]
                 return (
                   <article
-                    className={`project${active ? ' is-active' : ''}`}
+                    className={`project${active ? ' is-active' : ''}${isExpanded ? ' is-expanded' : ''}`}
                     key={project.slug}
-                    style={projectStyle(index)}
-                    onMouseMove={active ? updateProjectGlow : undefined}
+                    style={projectStyle(index, isExpanded, Boolean(expandedProject))}
+                    onMouseMove={active && !isExpanded ? updateProjectGlow : undefined}
                     onClickCapture={(event) => {
-                      if (drag.current?.moved) { event.preventDefault(); event.stopPropagation(); return }
-                      if (active) return
-                      if (event.target.closest('a')) event.preventDefault()
+                      if (active || expandedProject) return
+                      if (event.target.closest('a, button')) event.preventDefault()
                       setActiveProject(index)
                     }}
                   >
-                    <ProjectMedia project={project} lang={lang} />
-                    <div className="project-body">
-                      <h3>{project[lang].name}</h3>
-                      <p>{project[lang].summary}</p>
-                      <ProjectTags stack={project.stack} />
-                      <Link className="case" to={projectPath(lang, project.slug)} tabIndex={active ? 0 : -1}>{t.case} {arrow}</Link>
+                    {active && !isExpanded && (
+                      <button
+                        type="button"
+                        ref={(el) => { triggerRefs.current[project.slug] = el }}
+                        className="project-expand-trigger"
+                        onClick={() => openDetails(project.slug)}
+                        aria-expanded={false}
+                        aria-controls={`details-${project.slug}`}
+                        aria-label={`${t.projectDetails}: ${p.name}`}
+                      >
+                        <span>{t.projectDetails}</span>
+                        {expand}
+                      </button>
+                    )}
+
+                    <div className="project-summary" aria-hidden={isExpanded || undefined} inert={isExpanded}>
+                      <ProjectMedia project={project} lang={lang} />
+                      <div className="project-body">
+                        <h3>{p.name}</h3>
+                        <p>{p.summary}</p>
+                        <ProjectTags stack={project.stack.slice(0, 4)} />
+                        <div className="project-actions">
+                          <a className="project-action project-action--contact" href="#contato" onClick={(event) => goToContact(event)} tabIndex={active && !isExpanded ? 0 : -1}>
+                            {t.talk} {arrowDown}
+                          </a>
+                          {project.demo && (
+                            <a className="project-action project-action--live" href={project.demo} target="_blank" rel="noopener noreferrer" tabIndex={active && !isExpanded ? 0 : -1}>
+                              {t.liveProject} {arrow}
+                            </a>
+                          )}
+                        </div>
+                      </div>
                     </div>
+
+                    {isExpanded && (
+                      <div
+                        id={`details-${project.slug}`}
+                        ref={detailsPanelRef}
+                        className="project-details"
+                        role="region"
+                        aria-label={`${t.caseStudy}: ${p.name}`}
+                        tabIndex={-1}
+                      >
+                        <div className="project-details-bar">
+                          <span className="project-details-kicker">{t.caseStudy}{project.year ? ` · ${project.year}` : ''}</span>
+                          <button type="button" className="project-details-close" onClick={() => closeDetails(true)} aria-label={`${t.closeDetails}: ${p.name}`}>
+                            <span>{t.closeDetails}</span>
+                            {close}
+                          </button>
+                        </div>
+
+                        <div className="project-details-scroll">
+                          <div className="project-details-intro">
+                            <div className="project-details-copy">
+                              <h3>{p.name}</h3>
+                              <p className="project-details-summary">{p.summary}</p>
+                              <div className="project-details-role">
+                                <span>{t.contribution}</span>
+                                <p>{p.role}</p>
+                              </div>
+                            </div>
+                            <div className="project-details-media">
+                              <ProjectMedia project={project} lang={lang} />
+                            </div>
+                          </div>
+
+                          <div className="project-details-tags">
+                            <ProjectTags stack={project.stack} />
+                          </div>
+
+                          <div className="project-details-sections">
+                            <section className="project-detail-block">
+                              <h4><span>01</span>{t.problem}</h4>
+                              <p>{p.problem}</p>
+                            </section>
+                            <section className="project-detail-block">
+                              <h4><span>02</span>{t.decisions}</h4>
+                              <p>{p.decisions}</p>
+                            </section>
+                            <section className="project-detail-block project-detail-block--wide">
+                              <h4><span>03</span>{t.architecture}</h4>
+                              <ol className="project-architecture">
+                                {p.architecture.map((step, stepIndex) => (
+                                  <li key={step}><span>{String(stepIndex + 1).padStart(2, '0')}</span>{step}</li>
+                                ))}
+                              </ol>
+                            </section>
+                            <section className="project-detail-block project-detail-block--result">
+                              <h4><span>04</span>{t.result}</h4>
+                              <p>{p.result}</p>
+                            </section>
+                          </div>
+                        </div>
+
+                        <div className="project-details-footer">
+                          <p>{t.detailsCta}</p>
+                          <div className="project-actions">
+                            <a className="project-action project-action--contact" href="#contato" onClick={(event) => goToContact(event, true)}>
+                              {t.talk} {arrowDown}
+                            </a>
+                            {project.demo && (
+                              <a className="project-action project-action--live" href={project.demo} target="_blank" rel="noopener noreferrer">
+                                {t.liveProject} {arrow}
+                              </a>
+                            )}
+                            {project.code && (
+                              <a className="project-details-code" href={project.code} target="_blank" rel="noopener noreferrer">{t.code} ↗</a>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    )}
                   </article>
                 )
               })}
             </div>
           </div>
-          <div className="project-dots" aria-label={lang === 'pt' ? 'Selecionar projeto' : 'Select project'}>
+          <div className={`project-dots${expandedProject ? ' is-hidden' : ''}`} aria-label={lang === 'pt' ? 'Selecionar projeto' : 'Select project'} aria-hidden={expandedProject || undefined}>
             {projects.map((project, index) => (
               <button
                 type="button"
                 key={project.slug}
                 className={`project-dot${index === activeProject ? ' is-active' : ''}`}
                 onClick={() => setActiveProject(index)}
+                tabIndex={expandedProject ? -1 : 0}
                 aria-label={project[lang].name}
                 aria-pressed={index === activeProject}
               />
@@ -339,6 +538,8 @@ export function Home({ lang }) {
           </div>
         </div>
       </section>
+
+      <StorySection copy={t.story} />
 
       <section className="about section" id="sobre" aria-labelledby="ref-about">
         <div className="wrap">
@@ -353,11 +554,11 @@ export function Home({ lang }) {
             <TechStack t={t} />
             <div className="about-projects">
               <h3 className="stack-heading">{t.inPractice}</h3>
-              {projects.map((project) => (
-                <Link key={project.slug} to={projectPath(lang, project.slug)}>
+              {projects.map((project, index) => (
+                <a key={project.slug} href="#projetos" onClick={(event) => openProjectFromList(event, index, project.slug)}>
                   <span>{project[lang].name}</span>
-                  <small>{project.stack.slice(0, 2).join(' ? ')}</small>
-                </Link>
+                  <small>{project.stack.slice(0, 2).join(' · ')}</small>
+                </a>
               ))}
             </div>
           </div>
